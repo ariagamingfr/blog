@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Tous les guides de jeux : city-builder, médiéval, RPG | ariagaming.fr</title>
+
+  <meta name="description" content="Tous les guides d'ariagaming.fr : Manor Lords, Foundation, Going Medieval et guides vidéo de jeux en français, entre gameplay et réalité historique.">
+
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://ariagaming.fr/guides.html">
+
+  <meta property="og:title" content="Tous les guides de jeux | ariagaming.fr">
+  <meta property="og:description" content="Manor Lords, Foundation, Going Medieval et guides vidéo en français.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ariagaming.fr/guides.html">
+  <meta property="og:site_name" content="ariagaming.fr">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:image" content="https://ariagaming.fr/logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ariagaming.fr/logo.png">
+
+<link rel="icon" type="image/png" sizes="32x32" href="/logo.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/logo.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/logo.png">
+
+  <!-- POLICES HISTOGAMES (Lora + Roboto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Roboto:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Roboto:wght@400;500;700&display=swap"></noscript>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f4f3f0;
+      --box-bg: #ffffff;
+      --text: #111111;
+      --muted: #3f3f3f;
+      --line: #dcdad5;
+      --accent: #b84519;
+      --accent-dark: #963511;
+      --radius: 4px;
+    }
+
+    body.dark-mode {
+      --bg: #161616;
+      --box-bg: #202020;
+      --text: #f5f5f5;
+      --muted: #c8c5be;
+      --line: #343434;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    h1, h2, h3, .logo { font-family: 'Lora', serif; }
+
+    /* EN-TÊTE SUPÉRIEUR (Zone Blanche avec Logo & Réseaux Sociaux) */
+    .header-top {
+      background-color: var(--box-bg);
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .top-logo {
+      font-family: 'Lora', serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .top-logo span {
+      color: var(--accent);
+    }
+
+    /* Icônes Réseaux Sociaux */
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .social-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .social-icon.yt {
+      background-color: #ff0000;
+    }
+
+    .social-icon.insta {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    }
+
+    .social-icon.theme-toggle {
+      background-color: #f0f0f0;
+      color: #111111;
+      border-radius: 50%;
+      margin-left: 8px;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* BARRE DE NAVIGATION NOIRE */
+    nav.main-nav {
+      background-color: #1c1c1c;
+      border-bottom: none;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      gap: 1rem;
+      flex-wrap: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      flex-wrap: nowrap;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 0.85rem 0.25rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Champ de recherche dans la bande noire */
+    .nav-search {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-search input {
+      width: 150px;
+      padding: 0.35rem 0.6rem;
+      border-radius: 3px;
+      border: 1px solid #444;
+      background-color: #e5e5e5;
+      color: #111111;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .nav-search button {
+      background: none;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 1020px) {
+      .nav-container {
+        flex-wrap: wrap;
+        padding: 0.5rem 1rem;
+      }
+      .nav-links {
+        gap: 0.8rem;
+        flex-wrap: wrap;
+      }
+      .nav-search {
+        width: 100%;
+        padding-bottom: 0.5rem;
+      }
+      .nav-search input {
+        width: 100%;
+      }
+    }
+
+    /* HERO / EN-TÊTE PRINCIPAL */
+    .hero {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2.2rem 1.5rem 2rem;
+  text-align: center;
+  background: var(--box-bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: #faedcd;
+  padding: 4px 10px;
+  border-radius: var(--radius);
+  margin-bottom: 0.8rem;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4.5vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+  color: var(--text);
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 1rem;
+  max-width: 560px;
+  margin: 0 auto 0.8rem;
+}
+
+.hero-note {
+  font-size: 0.88rem !important;
+  margin-bottom: 0 !important;
+}
+
+    /* PARTENAIRES */
+    .partners { max-width: 1000px; margin: 1.5rem auto 0; padding: 0 1.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .partner { background: var(--box-bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.8rem 1rem; max-width: 380px; flex: 1 1 260px; text-align: center; }
+    .partner a { display: inline-flex; align-items: center; gap: 8px; padding: 0.3rem 0.6rem; border-radius: var(--radius); font-size: 0.82rem; font-weight: 600; text-decoration: none; }
+    .partner .steam { background: #171a21; color: #66c0f4; }
+    .partner .ig { background: #1a1a1a; color: #fff; }
+    .partner .ig img { max-width: 60px; height: auto; display: block; filter: brightness(0) invert(1); }
+    .partner .gog { background: #4a154b; color: #fff; }
+    .partner .gog img { max-width: 110px; max-height: 28px; width: auto; height: auto; display: block; filter: brightness(0) invert(1); }
+    .partner small { display: block; margin-top: 0.4rem; font-size: 0.68rem; color: var(--muted); line-height: 1.4; }
+    .shop-strip { padding: 1.5rem 1.5rem 1.8rem; }
+    .shop-strip .section-head { margin-bottom: 1rem; }
+    .shop-strip .section-title { font-size: 1.1rem; }
+    .shop-strip .partners { margin: 0 auto; padding: 0; }
+    .shop-strip .partner { background: var(--bg); }
+
+    /* SECTIONS GÉNÉRALES */
+    .section { max-width: 1000px; margin: 0 auto 2rem; padding: 3rem 1.5rem; background: var(--box-bg); border: 1px solid var(--line); border-radius: var(--radius); }
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--line); gap: 1rem; }
+    .section-title { font-size: 1.4rem; font-weight: 600; color: var(--text); }
+    .section-title .dot { color: var(--accent); }
+    .see-all { font-size: 0.85rem; font-weight: 600; color: var(--muted); text-decoration: none; transition: color .2s; }
+    .see-all:hover { color: var(--accent); }
+
+    /* CARROUSEL D'ACTUALITÉS & TESTS */
+    .carousel-controls { display: flex; gap: 0.4rem; align-items: center; }
+    .carousel-btn { background: var(--box-bg); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); font-size: 1rem; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; user-select: none; }
+    .carousel-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .carousel-wrapper {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 0.8rem;
+    }
+    .carousel-wrapper::-webkit-scrollbar { height: 6px; }
+    .carousel-wrapper::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+    .carousel-wrapper::-webkit-scrollbar-track { background: #eee; }
+
+    .carousel-track { display: flex; gap: 1.2rem; width: max-content; }
+
+    .news-card {
+      width: 360px;
+      scroll-snap-align: start;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--bg);
+      padding: 1.2rem;
+      transition: border-color .2s;
+    }
+    @media (max-width: 580px) { .news-card { width: 280px; } }
+
+    .news-card:hover { border-color: var(--accent); }
+
+    .news-thumb {
+      width: 100%;
+      height: 150px;
+      background: #141414;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .news-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* STYLE SPÉCIFIQUE ENCART FOUNDATION */
+    .news-card.foundation-card {
+      position: relative;
+      overflow: hidden;
+      background: url('box-art.png') center / cover no-repeat;
+    }
+    .news-card.foundation-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--box-bg);
+      opacity: 0.92;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .news-card.foundation-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .news-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.6rem; }
+    .news-date { font-size: 0.75rem; color: var(--muted); font-weight: 500; }
+    .news-title { font-family: 'Lora', serif; font-size: 1.05rem; font-weight: 600; color: var(--text); margin-bottom: 0.5rem; line-height: 1.35; }
+    .news-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.5; margin-bottom: 0.8rem; }
+    .news-details { font-size: 0.78rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.45; }
+    .news-details p { margin-bottom: 0.4rem; }
+    .news-details strong { color: var(--text); }
+
+    .news-footer-guides { margin-top: auto; padding-top: 0.8rem; border-top: 1px dashed var(--line); }
+    .news-footer-label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 0.4rem; }
+    .news-guides-links { display: flex; flex-direction: column; gap: 0.35rem; }
+    .news-guide-btn { display: inline-flex; align-items: center; gap: 5px; font-size: 0.76rem; font-weight: 600; color: var(--accent); text-decoration: none; transition: color .2s; }
+    .news-guide-btn:hover { color: var(--accent-dark); text-decoration: underline; }
+
+    /* GRILLE ET CARTES VIDÉOS */
+    .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    @media (max-width: 880px) { .video-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 580px) { .video-grid { grid-template-columns: 1fr; } }
+
+    .video-card { display: flex; flex-direction: column; text-decoration: none; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--box-bg); transition: border-color .2s; }
+    .video-card:hover { border-color: var(--accent); }
+    .video-thumb { aspect-ratio: 16/9; background: #141414; position: relative; overflow: hidden; }
+    .video-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .play-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.3); opacity: 0; transition: opacity .2s; }
+    .video-card:hover .play-overlay { opacity: 1; }
+    .play-circle { width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--accent); display: flex; align-items: center; justify-content: center; padding-left: 2px; font-size: 0.8rem; }
+    .video-info { padding: 0.9rem; display: flex; flex-direction: column; flex: 1; }
+    .video-title { font-size: 0.9rem; font-weight: 600; line-height: 1.35; margin-bottom: 0.4rem; color: var(--text); }
+    .video-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.45; margin-bottom: 0.8rem; }
+    .video-meta { margin-top: auto; display: flex; align-items: center; justify-content: space-between; font-size: 0.72rem; color: var(--muted); padding-top: 0.6rem; border-top: 1px solid var(--line); }
+
+    .video-card.hidden { display: none; }
+
+    /* BOUTON DÉROULANT VIDÉOS */
+    .more-btn-container { text-align: center; margin-top: 1.8rem; }
+    .toggle-videos-btn {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--text);
+      padding: 0.7rem 1.5rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .toggle-videos-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* BADGES ET TAGS */
+    .tag { font-size: 0.68rem; padding: 2px 6px; border-radius: 2px; font-weight: 600; text-transform: uppercase; background: #eee; color: #222222; }
+    .tag-test { background: #fdf2f2; color: #a91e1e; }
+    .tag-guide { background: #fdf6ec; color: #9e5b00; }
+    .tag-actu, .tag-preview { background: #ebf3fc; color: #1557b0; }
+    .tag-decouverte { background: #f3f0fd; color: #5935d8; }
+    .tag-walkthrough { background: #edf9f0; color: #1e7e34; }
+    .tag-sortie { background: #faedcd; color: #b84519; }
+
+    /* GUIDES & DOSSIERS (CARTES FIXES) */
+    .dossier-grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem; }
+    .dossier-card {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      background: var(--bg);
+      overflow: hidden;
+      transition: border-color .2s;
+    }
+    .dossier-card:hover { border-color: var(--accent); }
+    .dossier-thumb {
+      width: 100%;
+      height: 100%;
+      min-height: 200px;
+      background: #141414;
+      overflow: hidden;
+    }
+    .dossier-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .dossier-body {
+      padding: 1.2rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    @media (max-width: 720px) {
+      .dossier-card { grid-template-columns: 1fr; }
+      .dossier-thumb { height: 180px; min-height: 180px; }
+    }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--line); padding: 2rem 1.5rem; text-align: center; background: #2b2b2b; color: #aaa; margin-top: 3rem; }
+    .footer-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .footer-links a { font-size: 0.85rem; font-weight: 500; color: #ccc; text-decoration: none; cursor: pointer; }
+    .footer-links a:hover { color: #fff; }
+    .footer-copy { font-size: 0.75rem; color: #b5b5b5; }
+  
+    /* PAGE GUIDES */
+    .page-intro { max-width: 1000px; margin: 2rem auto 1.5rem; padding: 0 1.5rem; }
+    .page-intro h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 600; line-height: 1.2; margin-bottom: 0.6rem; }
+    .page-intro p { color: var(--muted); max-width: 680px; }
+    .guide-sub { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; margin: 1.6rem 0 0.8rem; }
+    .hub-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; font-weight: 600; color: var(--accent); text-decoration: none; margin-bottom: 1.2rem; }
+    .hub-link:hover { color: var(--accent-dark); text-decoration: underline; }
+    .guide-note { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+    .section { margin-bottom: 2rem; }
+  </style>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8f4c0c0ef8f6404793b39b549414473c"}'></script><!-- End Cloudflare Web Analytics -->
+  <meta name="msvalidate.01" content="65D386E15980818B37D85F27D1D48D50" />
+</head>
+<body>
+
+  <header class="header-top">
+    <a href="https://ariagaming.fr/" class="top-logo">ARIA<span>GAMINGFR</span></a>
+
+    <div class="social-links">
+      <a href="https://www.youtube.com/@ariagamingfr" target="_blank" rel="noopener" class="social-icon yt" title="YouTube" aria-label="Chaîne YouTube ariagamingfr">▶</a>
+      <a href="https://www.instagram.com/ariagamingfr" target="_blank" rel="noopener" class="social-icon insta" title="Instagram" aria-label="Instagram ariagamingfr">📸</a>
+      <button type="button" class="social-icon theme-toggle" id="themeToggleBtn" title="Mode sombre/clair" aria-label="Basculer entre mode sombre et clair">☀️</button>
+    </div>
+  </header>
+
+ <nav class="main-nav">
+    <div class="nav-container">
+      <div class="nav-links">
+        <a href="https://ariagaming.fr/">Accueil</a>
+        <a href="https://ariagaming.fr/#actu">Sélection &amp; actualités</a>
+        <a href="https://ariagaming.fr/#tests">Tests &amp; avis</a>
+        <a href="https://ariagaming.fr/#dossiers">Guides &amp; dossiers</a>
+      
+        <a href="https://ariagaming.fr/guide-manor-lords.html">Manor Lords</a>
+        <a href="https://ariagaming.fr/guide-foundation.html">Foundation</a>
+        <a href="https://ariagaming.fr/guide-going-medieval.html">Going Medieval</a>
+        <a href="https://ariagaming.fr/apropos.html">À propos</a>
+      </div>
+
+      <form class="nav-search" id="siteSearchForm">
+        <input type="text" id="siteSearchInput" placeholder="Rechercher...">
+        <button type="submit" aria-label="Rechercher">🔍</button>
+      </form>
+    </div>
+  </nav>
+
+  <div class="page-intro">
+    <h1>Tous les guides<span style="color: var(--accent);">.</span></h1>
+    <p>Guides de jeux de gestion et de city-builder médiévaux, dossiers « entre gameplay et réalité historique » et guides vidéo. Choisis un jeu pour retrouver tous ses guides.</p>
+  </div>
+
+  <!-- MANOR LORDS -->
+  <section class="section" id="manor-lords">
+    <div class="section-head">
+      <h2 class="section-title">Manor Lords<span class="dot">.</span></h2>
+    </div>
+    <a class="hub-link" href="guide-manor-lords.html">▶ Tout le guide Manor Lords →</a>
+    <p class="guide-sub">Dossiers &amp; articles</p>
+    <div class="dossier-grid">
+      <article class="dossier-card">
+        <div class="dossier-thumb"><img src="manor-lords-champs.jpg" alt="L'agriculture dans Manor Lords : champs, rotation et récoltes" loading="lazy"></div>
+        <div class="dossier-body">
+          <div class="news-header">
+            <span class="tag tag-guide">Manor Lords · Guide &amp; Histoire</span>
+            <span class="news-date">5 déc. 2026</span>
+          </div>
+          <h3 class="news-title">L'agriculture dans Manor Lords : entre gameplay et réalité historique</h3>
+          <p class="news-desc">Assolement triennal, fertilité des sols, céréales d'hiver et de printemps, labourage, fumier et battage : tour d'horizon complet du fonctionnement des champs en jeu et des repères historiques du Moyen Âge.</p>
+          <div class="news-details"><p><strong>Thèmes :</strong> Assolement, fertilité, semis, bœufs &amp; battage</p></div>
+          <div class="news-footer-guides">
+            <div class="news-guides-links">
+              <a class="news-guide-btn" href="/manor-lords-agriculture.html">▶ Lire l'article complet</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="dossier-card" data-yt="PAhh4cdVVPQ">
+        <div class="dossier-thumb"><img src="manor-lords-apiculture.jpg" alt="L'apiculture dans Manor Lords : ruchers et production de miel" loading="lazy"></div>
+        <div class="dossier-body">
+          <div class="news-header">
+            <span class="tag tag-guide">Manor Lords · Guide &amp; Histoire</span>
+            <span class="news-date">4 déc. 2026</span>
+          </div>
+          <h3 class="news-title">L'apiculture dans Manor Lords : entre gameplay et réalité historique</h3>
+          <p class="news-desc">Ruchers d'arrière-cour, apiculture forestière (<em>Zeidlerei</em>), pollinisation et produits de la ruche : tour d'horizon complet du fonctionnement de l'apiculture en jeu et des repères historiques du Moyen Âge.</p>
+          <div class="news-details"><p><strong>Thèmes :</strong> Censive, <em>Zeidlerei</em>, pollinisation, économie &amp; hydromel</p></div>
+          <div class="news-footer-guides">
+            <div class="news-guides-links">
+              <a class="news-guide-btn" href="/manor-lords-apiculture.html">▶ Lire l'article complet</a>
+          <a class="news-guide-btn" href="https://youtu.be/PAhh4cdVVPQ" target="_blank" rel="noopener noreferrer">
+            ▶ Voir ma vidéo dédiée sur YouTube
+          </a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="guide-sub">Guides vidéo</p>
+    <div class="video-grid">
+      <a class="video-card" href="https://youtu.be/240KL1T93CY" data-yt="240KL1T93CY" target="_blank" rel="noopener">
+        <div class="video-thumb"><img src="https://img.youtube.com/vi/240KL1T93CY/mqdefault.jpg" alt="Manor Lords : Guide Nouvelle Mise à Jour (Avoine, Vaches...)" loading="lazy"><div class="play-overlay"><div class="play-circle">▶</div></div></div>
+        <div class="video-info">
+          <p class="video-title">Manor Lords : Guide Nouvelle Mise à Jour (Avoine, Vaches...)</p>
+          <p class="video-desc">Cultures d'avoine, bétail en hiver, nouvelles constructions et logistique améliorée.</p>
+          <div class="video-meta"><span class="tag tag-guide">Guide</span><span>Manor Lords</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOUNDATION -->
+  <section class="section" id="foundation">
+    <div class="section-head">
+      <h2 class="section-title">Foundation<span class="dot">.</span></h2>
+    </div>
+    <a class="hub-link" href="guide-foundation.html">▶ Tout le guide Foundation →</a>
+    <p class="guide-sub">Guides vidéo · DLC Harvest Festival</p>
+    <div class="video-grid">
+      <a class="video-card" href="https://youtu.be/Up3GbzcEDlk" data-yt="Up3GbzcEDlk" target="_blank" rel="noopener">
+        <div class="video-thumb"><img src="https://img.youtube.com/vi/Up3GbzcEDlk/mqdefault.jpg" alt="Foundation : Débuter sa ville &amp; Poulaillers" loading="lazy"><div class="play-overlay"><div class="play-circle">▶</div></div></div>
+        <div class="video-info">
+          <p class="video-title">Foundation : Débuter sa ville &amp; Poulaillers</p>
+          <p class="video-desc">Guide 1 du DLC Harvest Festival : bien démarrer sa ville et installer les poulaillers.</p>
+          <div class="video-meta"><span class="tag tag-guide">Guide</span><span>Foundation</span></div>
+        </div>
+      </a>
+
+      <a class="video-card" href="https://youtu.be/QkIjJhmOPrs" data-yt="QkIjJhmOPrs" target="_blank" rel="noopener">
+        <div class="video-thumb"><img src="https://img.youtube.com/vi/QkIjJhmOPrs/mqdefault.jpg" alt="Foundation : Réussir les Fêtes des Récoltes" loading="lazy"><div class="play-overlay"><div class="play-circle">▶</div></div></div>
+        <div class="video-info">
+          <p class="video-title">Foundation : Réussir les Fêtes des Récoltes</p>
+          <p class="video-desc">Guide 2 du DLC Harvest Festival : organiser les fêtes des récoltes.</p>
+          <div class="video-meta"><span class="tag tag-guide">Guide</span><span>Foundation</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- GOING MEDIEVAL -->
+  <section class="section" id="going-medieval">
+    <div class="section-head">
+      <h2 class="section-title">Going Medieval<span class="dot">.</span></h2>
+    </div>
+    <a class="hub-link" href="guide-going-medieval.html">▶ Tout le guide Going Medieval →</a>
+  </section>
+
+  <!-- AUTRES GUIDES VIDÉO -->
+  <section class="section" id="autres-guides">
+    <div class="section-head">
+      <h2 class="section-title">Autres guides vidéo<span class="dot">.</span></h2>
+      <a class="see-all" href="https://www.youtube.com/@ariagamingfr" target="_blank" rel="noopener">YouTube →</a>
+    </div>
+    <div class="video-grid">
+      <a class="video-card" href="https://youtu.be/lHpOUpbc36w" data-yt="lHpOUpbc36w" target="_blank" rel="noopener">
+        <div class="video-thumb"><img src="https://img.youtube.com/vi/lHpOUpbc36w/mqdefault.jpg" alt="The Blood of Dawnwalker : Guide du Système de Combat" loading="lazy"><div class="play-overlay"><div class="play-circle">▶</div></div></div>
+        <div class="video-info">
+          <p class="video-title">The Blood of Dawnwalker : Guide du Système de Combat</p>
+          <p class="video-desc">Parades directionnelles, esquive, alternance jour/nuit et compétences vampiriques.</p>
+          <div class="video-meta"><span class="tag tag-guide">Guide</span><span>Dawnwalker</span></div>
+        </div>
+      </a>
+
+      <a class="video-card" href="https://youtu.be/vT4rJHYzLBs" data-yt="vT4rJHYzLBs" target="_blank" rel="noopener">
+        <div class="video-thumb"><img src="https://img.youtube.com/vi/vT4rJHYzLBs/mqdefault.jpg" alt="Resonance: A Plague Tale Legacy | Guide Complet Combat" loading="lazy"><div class="play-overlay"><div class="play-circle">▶</div></div></div>
+        <div class="video-info">
+          <p class="video-title">Resonance: A Plague Tale Legacy | Guide Complet Combat</p>
+          <p class="video-desc">Le nouveau gameplay axé sur l'action, les parades de Sofia, le grappin et l'ambiance horrifique.</p>
+          <div class="video-meta"><span class="tag tag-guide">Guide</span><span>A Plague Tale</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="apropos.html">À propos</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="https://www.youtube.com/@ariagamingfr" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://steamcommunity.com/groups/ariagaming.fr" target="_blank" rel="noopener">Steam</a>
+      <a href="https://www.instagram.com/blog/?hl=fr" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <p class="footer-copy">© 2026 ariagaming.fr — Tous droits réservés.</p>
+  </footer>
+
+  <script>
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        themeToggleBtn.textContent = document.body.classList.contains('dark-mode') ? '🌙' : '☀️';
+      });
+    }
+  </script>
+  <script src="/site.js" defer></script>
+</body>
+</html>

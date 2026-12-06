@@ -289,6 +289,11 @@
     .partner .gog { background: #4a154b; color: #fff; }
     .partner .gog img { max-width: 110px; max-height: 28px; width: auto; height: auto; display: block; filter: brightness(0) invert(1); }
     .partner small { display: block; margin-top: 0.4rem; font-size: 0.68rem; color: var(--muted); line-height: 1.4; }
+    .shop-strip { padding: 1.5rem 1.5rem 1.8rem; }
+    .shop-strip .section-head { margin-bottom: 1rem; }
+    .shop-strip .section-title { font-size: 1.1rem; }
+    .shop-strip .partners { margin: 0 auto; padding: 0; }
+    .shop-strip .partner { background: var(--bg); }
 
     /* SECTIONS GÉNÉRALES */
     .section { max-width: 1000px; margin: 0 auto 2rem; padding: 3rem 1.5rem; background: var(--box-bg); border: 1px solid var(--line); border-radius: var(--radius); }
@@ -474,9 +479,13 @@
     .footer-links a { font-size: 0.85rem; font-weight: 500; color: #ccc; text-decoration: none; cursor: pointer; }
     .footer-links a:hover { color: #fff; }
     .footer-copy { font-size: 0.75rem; color: #b5b5b5; }
+    .footer-visits { font-size: 0.72rem; color: #b5b5b5; margin-top: 0.4rem; }
+    .footer-visits[hidden] { display: none; }
   </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8f4c0c0ef8f6404793b39b549414473c"}'></script><!-- End Cloudflare Web Analytics -->
   <meta name="msvalidate.01" content="65D386E15980818B37D85F27D1D48D50" />
+  <!-- GoatCounter : remplace MONCODE par ton code de site (https://MONCODE.goatcounter.com) -->
+  <script data-goatcounter="https://ariagamingfr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -528,25 +537,6 @@
 
   
   </section>
-
-  <div class="partners">
-    <div class="partner">
-      <a class="steam" href="https://steamcommunity.com/groups/ariagaming.fr/curation" target="_blank" rel="noopener">🎮 Curateur Steam</a>
-      <small>Avis &amp; recommandations</small>
-    </div>
-    <div class="partner">
-      <a class="ig" href="https://www.instant-gaming.com/?igr=ariagaming.fr" target="_blank" rel="noopener sponsored nofollow">
-        <img src="logo-instant-gaming.png" alt="Instant Gaming"><span>Jeux moins chers</span>
-      </a>
-      <small>*Lien affilié : commission reversée à ariagaming.fr sans surcoût pour vous.</small>
-    </div>
-    <div class="partner">
-      <a class="gog" href="https://adtr.co/zsu8xr" target="_blank" rel="noopener sponsored nofollow">
-        <img src="logo-gog.png" alt="GOG"><span>Jeux sans DRM</span>
-      </a>
-      <small>*Lien affilié : commission reversée à ariagaming.fr sans surcoût pour vous.</small>
-    </div>
-  </div>
 
   <!-- CARROUSEL 1 : ACTUALITÉS & SORTIES -->
   <section class="section" id="actu" style="margin-top: 2rem;">
@@ -744,7 +734,7 @@
   <section class="section" id="dossiers">
     <div class="section-head">
       <h2 class="section-title">Guides &amp; Dossiers<span class="dot">.</span></h2>
-      <a class="see-all" href="guide-manor-lords.html">Tous les guides →</a>
+      <a class="see-all" href="guides.html">Tous les guides →</a>
     </div>
 
 <div class="dossier-grid">
@@ -847,6 +837,31 @@
   </article>
 </div>
 </section>
+  <!-- RECOMMANDATIONS & OÙ ACHETER (STEAM + LIENS AFFILIÉS) -->
+  <section class="section shop-strip" id="acheter">
+    <div class="section-head">
+      <h2 class="section-title">Recommandations &amp; où acheter<span class="dot">.</span></h2>
+    </div>
+    <div class="partners">
+      <div class="partner">
+        <a class="steam" href="https://steamcommunity.com/groups/ariagaming.fr/curation" target="_blank" rel="noopener">🎮 Curateur Steam</a>
+        <small>Avis &amp; recommandations</small>
+      </div>
+      <div class="partner">
+        <a class="ig" href="https://www.instant-gaming.com/?igr=ariagaming.fr" target="_blank" rel="noopener sponsored nofollow">
+          <img src="logo-instant-gaming.png" alt="Instant Gaming"><span>Jeux moins chers</span>
+        </a>
+        <small>*Lien affilié : commission reversée à ariagaming.fr sans surcoût pour vous.</small>
+      </div>
+      <div class="partner">
+        <a class="gog" href="https://adtr.co/zsu8xr" target="_blank" rel="noopener sponsored nofollow">
+          <img src="logo-gog.png" alt="GOG"><span>Jeux sans DRM</span>
+        </a>
+        <small>*Lien affilié : commission reversée à ariagaming.fr sans surcoût pour vous.</small>
+      </div>
+    </div>
+  </section>
+
   <!-- VIDÉOS RÉCENTES -->
   <section class="section" id="videos">
     <div class="section-head">
@@ -924,6 +939,7 @@
       <a href="https://www.instagram.com/blog/?hl=fr" target="_blank" rel="noopener">Instagram</a>
     </div>
     <p class="footer-copy">© 2026 ariagaming.fr — Tous droits réservés.</p>
+    <p class="footer-visits" id="footerVisits" hidden></p>
   </footer>
 
   <script>
@@ -978,5 +994,6 @@
       });
     }
   </script>
+  <script src="/site.js" defer></script>
 </body>
 </html>
