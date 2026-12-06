@@ -1,503 +1,669 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
- <title>Foundation Guide Débutant FR — Village prospère (2026)</title> 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Découvrez un guide débutant complet de Foundation en français : construction du village, gestion des ressources, population et commerce pour créer une économie stable et efficace.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<meta name="robots" content="index, follow">
+  <title>Foundation Guide Débutant FR — Village prospère (2026)</title>
+  <meta name="description" content="Découvrez un guide débutant complet de Foundation : construction du village, gestion des ressources, 
+population et commerce pour créer une économie stable et efficace." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ariagaming.fr/guide-foundation.html" />
 
-<link rel="canonical" href="https://ariagaming.fr/guide-foundation.html">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "VideoObject",
-  "name": "Guide débutant Foundation FR : Construire un village prospère sur la carte Fleuve",
-  "description": "Guide complet pour bien débuter Foundation sur la carte Fleuve : construction du village de Bellevue, gestion des ressources, bûcherons, commerce et progression rapide.",
-  "thumbnailUrl": "https://img.youtube.com/vi/RQAGFvoOGUQ/maxresdefault.jpg",
-  "uploadDate": "2026-04-16",
-  "duration": "PT14M41S",
-  "contentUrl": "https://www.youtube.com/watch?v=RQAGFvoOGUQ",
-  "embedUrl": "https://www.youtube.com/embed/RQAGFvoOGUQ",
-  "inLanguage": "fr",
-  "author": {
-    "@type": "Person",
-    "name": "Aria Gaming FR"
+  <meta property="og:title" content="Foundation Guide Débutant FR — Construire un village prospère" />
+  <meta property="og:description" content="Guide complet basé sur une partie réelle (village de Bellevue, carte Fleuve) : logistique, besoins, ordres médiévaux, commerce et FAQ." />
+  <meta property="og:url" content="https://ariagaming.fr/guide-foundation.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://ariagaming.fr/foundation-cover.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f4f2ee;
+      --surface: #ffffff;
+      --surface-alt: #faf9f7;
+      --border: #e5e1d8;
+      --border2: #d6d0c4;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #d46212;
+      --accent2: #b54f09;
+      --tag-bg: rgba(212, 98, 18, 0.1);
+      --tag-color: #b54f09;
+      --font-head: 'Lora', Georgia, serif;
+      --font-body: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-logo {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .nav-back {
+      font-size: 0.875rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav-back:hover { color: var(--accent); }
+
+    /* Bandeau du jeu */
+    .game-banner {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      background: #1c1917;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .game-banner-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.42;
+    }
+
+    .game-banner-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      background: linear-gradient(180deg, rgba(28, 25, 23, 0.15) 0%, rgba(28, 25, 23, 0.88) 100%);
+      padding: 3.5rem 2rem 2.25rem;
+    }
+
+    .game-banner-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      color: #ffffff;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(212, 98, 18, 0.22);
+      border: 1px solid rgba(255, 169, 102, 0.45);
+      color: #ffbe85;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-bottom: 1.1rem;
+    }
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ff9442;
+    }
+
+    h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 4.8vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.85rem;
+      color: #ffffff;
+    }
+
+    .banner-sub {
+      font-size: 1.05rem;
+      color: #e7e5e4;
+      max-width: 680px;
+    }
+
+    /* Bloc blanc principal de l'article */
+    .article-wrapper {
+      max-width: 900px;
+      margin: -1.75rem auto 3.5rem;
+      padding: 0 1.25rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 10px 30px rgba(28, 25, 23, 0.06);
+    }
+
+    .intro-block {
+      margin-bottom: 2rem;
+    }
+
+    .toc-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border2);
+      border-radius: 12px;
+      padding: 1.1rem 1.35rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .toc-title {
+      font-family: var(--font-head);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+    }
+
+    .toc-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--accent2);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .toc-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .video-under-intro {
+      margin: 2rem 0 2.5rem;
+      padding: 1.5rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .video-frame-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 1rem 0;
+    }
+
+    .video-frame-wrap iframe {
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .guide-img {
+      width: 100%;
+      height: auto;
+      max-height: 420px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border2);
+      margin: 1.5rem 0 0.5rem;
+      display: block;
+    }
+
+    .caption {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .game-meta-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border2);
+      border-radius: 12px;
+      padding: 1.35rem 1.5rem;
+      margin: 1.5rem 0 2.25rem;
+    }
+
+    .game-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem 1.5rem;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .game-meta-grid strong { color: var(--text); }
+
+    .callout-note {
+      border-left: 3px solid var(--accent);
+      background: var(--surface-alt);
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.25rem 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .callout-note strong { color: var(--text); }
+
+    .history-quote {
+      border-left: 2px solid var(--accent);
+      padding-left: 15px;
+      margin: 1.5rem 0 2rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .history-quote strong { color: var(--text); }
+
+    section {
+      margin: 0;
+      padding: 0;
+    }
+
+    .guide-block {
+      padding-top: 1.5rem;
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      font-family: var(--font-head);
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    h3 {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-top: 1.8rem;
+      margin-bottom: 0.6rem;
+      color: var(--accent2);
+    }
+
+    h4 {
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: 0.98rem;
+    }
+
+    p strong { color: var(--text); }
+
+    .btn-steam {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 500;
+      font-size: 0.88rem;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    .btn-steam:hover { background: var(--accent2); }
+
+    .grid-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 2.5rem;
+    }
+
+    .card-link {
+      background: var(--surface-alt);
+      border: 1px solid var(--border2);
+      padding: 1.5rem;
+      border-radius: 12px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card-link:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .card-title {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .faq-item {
+      margin-bottom: 1.35rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+    }
+
+    @media (max-width: 650px) {
+      .article-card { padding: 1.5rem; }
+      .grid-links { grid-template-columns: 1fr; }
+      .game-meta-grid { grid-template-columns: 1fr; }
+      .game-banner { min-height: 300px; }
+      nav { padding: 0 1rem; }
+      .nav-actions { gap: 0.75rem; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Foundation Guide Débutant FR — Construire un village prospère",
+    "description": "Découvrez un guide débutant complet de Foundation en français : construction du village, gestion des ressources, population et commerce pour créer une économie stable et efficace.",
+    "image": "https://ariagaming.fr/foundation-cover.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Aria Gaming FR"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Aria Gaming FR",
+      "logo": "https://ariagaming.fr/logo.png"
+    },
+    "genre": "Video Game Guide",
+    "inLanguage": "fr-FR"
   }
-}
-</script>
+  </script>
 
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root{
-  --bg:#0f1115;
-  --card:#181c22;
-  --text:#eaeaea;
-  --muted:#a9a9a9;
-  --accent:#ff7b00;
-}
-
-html{scroll-behavior:smooth;}
-
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Montserrat, sans-serif;
-}
-
-.wrapper{
-  display:flex;
-  max-width:1200px;
-  margin:0 auto;
-  padding:30px;
-  gap:30px;
-}
-
-.sidebar{
-  width:260px;
-  position:sticky;
-  top:20px;
-  height:fit-content;
-  background:var(--card);
-  padding:18px;
-  border-radius:12px;
-  border:1px solid #222;
-}
-
-.sidebar h3{
-  font-family:Syne;
-  color:var(--accent);
-  margin-top:0;
-}
-
-.sidebar a{
-  display:block;
-  color:var(--text);
-  text-decoration:none;
-  margin:10px 0;
-  font-size:14px;
-  opacity:0.85;
-}
-
-.sidebar a:hover{color:var(--accent);opacity:1;}
-
-.content{flex:1;min-width:0;}
-
-h1{
-  font-family:Syne;
-  font-size:2.4rem;
-}
-
-h2{
-  font-family:Syne;
-  color:var(--accent);
-  margin-top:60px;
-}
-
-.card{
-  background:var(--card);
-  padding:18px;
-  border-radius:12px;
-  margin:15px 0;
-  border:1px solid #222;
-}
-
-.meta{color:var(--muted);}
-
-.video-hero{
-  display:flex;
-  gap:20px;
-  padding:20px;
-  margin-bottom:30px;
-  background:linear-gradient(135deg,#1a1f27,#12151b);
-  border-radius:14px;
-  border:1px solid #222;
-}
-
-.video-box{flex:1;aspect-ratio:16/9;}
-.video-box iframe{width:100%;height:100%;border-radius:10px;}
-
-.video-info{flex:1;}
-.video-info p{color:var(--muted);}
-
-.video-link{
-  display:inline-block;
-  margin-top:10px;
-  padding:10px 14px;
-  border:1px solid var(--accent);
-  color:var(--accent);
-  border-radius:8px;
-  text-decoration:none;
-}
-
-.tip{border-left:4px solid var(--accent);padding:12px;background:#1a1f27;margin:15px 0;}
-.warning{border-left:4px solid #ff3b3b;padding:12px;background:#221515;margin:15px 0;}
-.info{border-left:4px solid #4aa3ff;padding:12px;background:#151c22;margin:15px 0;}
-
-.img-placeholder{
-  width:100%;
-  height:220px;
-  border-radius:12px;
-  background:#111;
-  border:1px dashed #333;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:#777;
-  margin:15px 0;
-}
-
-.guide-image{
-  width: 100%;
-  max-width: 900px;
-  height: auto;
-  display: block;
-  margin: 28px auto;
-  border-radius: 16px;
-  border: 1px solid #2a2a2a;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
-
-}
-  
-.card img{
-  margin-top: 15px;
-}
-  .caption{
-  text-align:center;
-  font-size:0.85rem;
-  color:var(--muted);
-  margin-top:8px;
-  margin-bottom:15px;
-}
-@media (max-width: 900px){
-  .wrapper{
-    flex-direction: column;
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Guide débutant Foundation FR : Construire un village prospère sur la carte Fleuve",
+    "description": "Guide complet pour bien débuter Foundation : construction du village de Bellevue, gestion des ressources, bûcherons, commerce et progression rapide.",
+    "thumbnailUrl": "https://img.youtube.com/vi/RQAGFvoOGUQ/maxresdefault.jpg",
+    "uploadDate": "2026-04-16",
+    "duration": "PT14M41S",
+    "contentUrl": "https://www.youtube.com/watch?v=RQAGFvoOGUQ",
+    "embedUrl": "https://www.youtube.com/embed/RQAGFvoOGUQ",
+    "inLanguage": "fr",
+    "author": {
+      "@type": "Person",
+      "name": "Aria Gaming FR"
+    }
   }
-
-  .sidebar{
-    width: 100%;
-    position: relative;
-  }
-
-  .video-hero{
-    flex-direction: column;
-  }
-
-  .guide-image{
-    width: 200px;
-    max-width: 90%;
-    height: 140px;
-    margin: 15px auto;
-  }
-
-.histoire-banner{
-  background: linear-gradient(90deg, #141821, #10131a);
-  border-left: 4px solid var(--accent);
-  padding: 12px 16px;
-  margin: 10px 0 20px 0;
-  font-size: 13px;
-  color: var(--muted);
-  border-radius: 8px;
-  line-height: 1.4;
-}
-
-.histoire-banner i{
-  font-style: italic;
-}}
-</style>
+  </script>
 </head>
-
 <body>
 
-<div class="wrapper">
-
-<!-- SIDEBAR -->
-<aside class="sidebar">
-<h3>Sommaire</h3>
-<a href="#objectif">Objectif</a>
-<a href="#fondation">Fondation</a>
-<a href="#developpement">Développement initial</a>
-<a href="#bois">Bois & logistique</a>
-<a href="#population">Population</a>
-<a href="#besoins">Besoins</a>
-<a href="#production">Production</a>
-<a href="#progression">Progression</a>
-<a href="#commerce">Commerce</a>
-<a href="#optimisation">Optimisation</a>
-<a href="#fin">Conclusion</a>
- <a href="#faq">Questions fréquentes</a>
- <h3 style="margin-top:24px;">🎮 Le jeu</h3>
-<p style="font-size:13px;color:var(--muted);margin:6px 0;">33,99 € — Très positifs</p>
-<a href="https://store.steampowered.com/app/690830/Foundation/" target="_blank" style="display:inline-block;margin-top:6px;padding:8px 12px;border:1px solid var(--accent);color:var(--accent);border-radius:8px;text-decoration:none;font-size:13px;">Voir sur Steam</a>
-</aside>
-
-<main class="content">
-
-<!-- HERO -->
-<section class="video-hero">
-  <div class="video-box">
-    <iframe src="https://www.youtube.com/embed/RQAGFvoOGUQ" frameborder="0" allowfullscreen></iframe>
+<nav>
+  <a href="index.html" class="nav-logo">ARIAGAMING<span>FR</span></a>
+  <div class="nav-actions">
+    <a href="guides.html" class="nav-back">← Tous les guides</a>
+    <a href="index.html" class="nav-back">Accueil</a>
   </div>
-  <div class="video-info">
-    <h2>Guide Foundation</h2>
-    <p>Village de Bellevue — Carte Fleuve</p>
-    <a class="video-link" href="https://www.youtube.com/watch?v=RQAGFvoOGUQ" target="_blank">Voir la vidéo</a>
+</nav>
+
+<header class="game-banner">
+  <img src="foundation-cover.jpg" alt="Foundation Guide Débutant FR - village médiéval sur la carte Fleuve" class="game-banner-img" loading="eager">
+  <div class="game-banner-overlay">
+    <div class="game-banner-inner">
+      <div class="hero-tag">Guide débutant · City-Builder médiéval</div>
+      <h1>FOUNDATION Guide débutant</h1>
+      <p class="banner-sub">Construire un village prospère sur la carte Fleuve : urbanisme organique, gestion des ressources, population et commerce.</p>
+    </div>
   </div>
-</section>
-<p class="meta">
-Guide complet avec stratégie de croissance + optimisation économie + progression rapide.
-</p>
-<h1> Foundation Guide Débutant FR — Construire un village prospère </h1>
+</header>
 
+<main class="article-wrapper">
+  <article class="article-card">
+    <div class="intro-block">
+      <p><strong>Résumé :</strong> Guide complet basé sur une partie réelle (village de Bellevue sur la carte Fleuve) : comment bien débuter sur Foundation, organiser la logistique du bois, satisfaire les besoins des villageois et rentabiliser le commerce.</p>
+      <p>Guide complet avec stratégie de croissance, optimisation économique et progression rapide.</p>
 
+      <div class="callout-note">
+        <strong>Nouveau DLC à venir — Harvest Festival :</strong> Polymorph Games annonce <strong>Foundation : Harvest Festival</strong>, un DLC centré sur l'agriculture prévu pour l'été 2026. Une mise à jour gratuite accompagnera sa sortie pour tous les joueurs.
+      </div>
 
+      <div class="toc-box">
+        <div class="toc-title">Sommaire du guide</div>
+        <div class="toc-links">
+          <a href="#objectif">Objectif</a>
+          <a href="#fondation">Fondation</a>
+          <a href="#developpement">Développement initial</a>
+          <a href="#bois">Bois &amp; logistique</a>
+          <a href="#population">Population</a>
+          <a href="#besoins">Besoins</a>
+          <a href="#production">Production</a>
+          <a href="#progression">Progression</a>
+          <a href="#commerce">Commerce</a>
+          <a href="#optimisation">Optimisation</a>
+          <a href="#eglise">Église &amp; Ordres</a>
+          <a href="#fin">Conclusion</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
 
-  
-  <a href="index.html" class="back-button">← Retour</a>
-<div class="warning">
-🎉 <strong>Nouveau DLC à venir — Harvest Festival</strong><br>
-Polymorph Games annonce <strong>Foundation : Harvest Festival</strong>, un DLC centré sur l'agriculture prévu pour l'été 2026. Une mise à jour gratuite accompagnera sa sortie pour tous les joueurs.
-</div>
-<div class="card">
-<p class="meta">
-Guide complet basé sur une partie réelle : comment bien débuter Foundation.
-</p>
-</div>
+      <img src="foundation-cover.jpg" alt="Foundation Cover" class="guide-img" loading="lazy">
+    </div>
 
-<!-- FICHE JEU -->
-<div class="card">
-<h2>🎮 Foundation</h2>
-<p><b>Genre :</b> City-builder médiéval</p>
-<p><b>Développeur :</b> Polymorph Games</p>
-<p><b>Sortie :</b> 2019 (Early Access)</p>
-<p><b>Version 1.0 :</b> 31 janv. 2025 </p>
-<img src="foundation-cover.jpg" loading="lazy"alt="Foundation Cover" class="guide-image">
-</div>
+    <div class="video-under-intro">
+      <h3 style="margin-top: 0; margin-bottom: 0.5rem;">Guide vidéo : Mon village de Bellevue </h3>
+      <p style="margin-bottom: 0.75rem;">Retrouvez la démonstration complète pas à pas sur YouTube.</p>
+      <div class="video-frame-wrap">
+        <iframe src="https://www.youtube.com/embed/RQAGFvoOGUQ" title="Guide débutant Foundation FR : Construire un village prospère" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div style="text-align: center; margin-top: 0.5rem;">
+        <a href="https://www.youtube.com/watch?v=RQAGFvoOGUQ" target="_blank" rel="noopener noreferrer" class="nav-back" style="color: var(--accent2); font-weight: 600;">▶ Voir la vidéo directement sur YouTube</a>
+      </div>
+    </div>
 
-<!-- OBJECTIF -->
-<section id="objectif">
-<h2>🎯 Objectif</h2>
-<div class="card">
-<p>
-L’objectif de cette partie de Foundation est de construire une cité médiévale à la fois belle et fonctionnelle. Pour cette partie j'ai sélectionné la carte Fleuve.
-L’approche mélange optimisation des ressources et construction organique.
-</p>
-</div>
-</section>
-<div class="histoire-banner">
-  <p>
-    <i>
-      Dans l’Europe médiévale, la société est organisée en ordres hiérarchiques :
-      les <strong>serfs</strong> (travailleurs agricoles liés à la terre),
-      les <strong>roturiers</strong> (habitants libres : artisans, marchands, paysans libres),
-      la <strong>noblesse</strong> (guerriers et seigneurs possédant les terres),
-      et le <strong>clergé</strong> (responsable du religieux et de l’éducation). 
-    
-    </i>
-  </p>
-</div>
-   
+    <div class="game-meta-box">
+      <h3 style="margin-top: 0; margin-bottom: 0.85rem;">Fiche technique — Foundation</h3>
+      <div class="game-meta-grid">
+        <p><strong>Genre :</strong> City-builder médiéval</p>
+        <p><strong>Développeur :</strong> Polymorph Games</p>
+        <p><strong>Sortie :</strong> 2019 (Early Access)</p>
+        <p><strong>Version 1.0 :</strong> 31 janv. 2025</p>
+     
+      </div>
+      <a href="https://store.steampowered.com/app/690830/Foundation/" target="_blank" rel="noopener noreferrer" class="btn-steam">Voir sur Steam →</a>
+    </div>
 
+    <section id="objectif" class="guide-block">
+      <h2>Objectif et contexte</h2>
+      <p>L’objectif de cette partie de <strong>Foundation</strong> est de construire une cité médiévale à la fois belle et fonctionnelle. Pour cette partie j'ai sélectionné la carte <strong>Fleuve</strong>. L’approche mélange optimisation des ressources et construction organique.</p>
 
-<!-- FONDATION -->
-<section id="fondation">
-<h2>🏁 Fondation du village</h2>
-<div class="card">
-<p>
+      <div class="history-quote">
+        <p style="margin-bottom: 0;"><em>Dans l’Europe médiévale, la société est organisée en ordres hiérarchiques : les <strong>serfs</strong> (travailleurs agricoles liés à la terre), les <strong>roturiers</strong> (habitants libres : artisans, marchands, paysans libres), la <strong>noblesse</strong> (guerriers et seigneurs possédant les terres) et le <strong>clergé</strong> (responsable du religieux et de l’éducation).</em></p>
+      </div>
+    </section>
 
-Le premier territoire est gratuit.Le centre du village est posé en premier, il sert de dépôt de ressources.
-C’est à ce moment que <strong>le hameau</strong> de Bellevue est officiellement fondé.
-La partie commence avec 10 <strong>villageois au style "cartoon" et low-poly</strong> épuré. Visuellement, l'apparence de vos colons évolue avec leur rang social : les serfs portent des habits en toile simple, tandis que les classes plus élevées, comme les roturiers et les citoyens, arborent des tenues beaucoup plus élégantes et colorées.
-</p>
-<img src="centre-village.jpg" loading="lazy"alt="centre du village" class="guide-image">
-</div>
-</section>
+    <section id="fondation" class="guide-block">
+      <h2>Fondation du village</h2>
+      <p>Le premier territoire est gratuit. Le centre du village est posé en premier, il sert de dépôt de ressources. C’est à ce moment que <strong>le hameau de Bellevue</strong> est officiellement fondé.</p>
+      <p>La partie commence avec 10 <strong>villageois au style "cartoon" et low-poly</strong> épuré. Visuellement, l'apparence de vos colons évolue avec leur rang social : les serfs portent des habits en toile simple, tandis que les classes plus élevées, comme les roturiers et les citoyens, arborent des tenues beaucoup plus élégantes et colorées.</p>
+      <img src="centre-village.jpg" alt="Centre du village de Bellevue dans Foundation" class="guide-img" loading="lazy">
+      <p class="caption">Centre du village de Bellevue au démarrage de la partie.</p>
+    </section>
 
-<!-- DEVELOPPEMENT -->
-<section id="developpement">
-<h2>🏗️ Développement initial</h2>
-<div class="card">
-<p>
-Un <strong>atelier de bâtisseur</strong> est installé en priorité. Il dispose de trois postes de travailleurs.  
-Un <strong>camp de bûcherons</strong> est ensuite placé près de la forêt, idéalement loin des futures zones résidentielles afin d’éviter les nuisances. Si ces désagréments ne posent pas de problème pour les toutes premières maisons, ils peuvent en revanche freiner l'évolution de ces habitations en résidences de qualité supérieure par la suite.Avec le 
-pinceau, on définit la zone d'exploitation forestière. 
-</p>
-<div class="tip">Le placement initial conditionne toute l’organisation du village.</div>
-</div>
-</section>
+    <section id="developpement" class="guide-block">
+      <h2>Développement initial</h2>
+      <p>Un <strong>atelier de bâtisseur</strong> est installé en priorité. Il dispose de trois postes de travailleurs. Un <strong>camp de bûcherons</strong> est ensuite placé près de la forêt, idéalement loin des futures zones résidentielles afin d’éviter les nuisances. Si ces désagréments ne posent pas de problème pour les toutes premières maisons, ils peuvent en revanche freiner l'évolution de ces habitations en résidences de qualité supérieure par la suite. Avec le pinceau, on définit la zone d'exploitation forestière.</p>
+      <div class="callout-note">
+        <strong>Astuce :</strong> Le placement initial conditionne toute l’organisation du village.
+      </div>
+    </section>
 
-<!-- BOIS -->
-<section id="bois">
-<h2>🌲 Bois & logistique</h2>
-<div class="card">
-<p>
-Trois bûcherons sont recrutés, avec une limite de stockage de bois fixée à 50 unités.
-Pour éviter la déforestation, un camp de sylviculteurs est mis en place afin d’assurer le reboisement constant.
-</p>
-<img src="foundation-bucherons.jpg"loading="lazy" alt="bucherons" class="guide-image"><p class="caption">
-Camp de bûcherons et zone forestière du village de Bellevue.
-</p>
-</div>
-</section>
+    <section id="bois" class="guide-block">
+      <h2>Bois &amp; logistique</h2>
+      <p>Trois bûcherons sont recrutés, avec une limite de stockage de bois fixée à 50 unités. Pour éviter la déforestation, un camp de sylviculteurs est mis en place afin d’assurer le reboisement constant.</p>
+      <img src="foundation-bucherons.jpg" alt="Camp de bûcherons et zone forestière du village de Bellevue" class="guide-img" loading="lazy">
+      <p class="caption">Camp de bûcherons et zone forestière du village de Bellevue.</p>
+    </section>
 
-<!-- POPULATION -->
-<section id="population">
-<h2>👥 Population</h2>
-<div class="card">
-<p>
-Les premiers immigrants arrivent dans le village.
-Ils doivent être acceptés manuellement sous peine de repartir.
-Le bonheur général influence directement le flux d’immigration.
-</p>
-</div>
-</section>
+    <section id="population" class="guide-block">
+      <h2>Population</h2>
+      <p>Les premiers immigrants arrivent dans le village. Ils doivent être acceptés manuellement sous peine de repartir. Le bonheur général influence directement le flux d’immigration.</p>
+    </section>
 
-<!-- BESOINS -->
-<section id="besoins">
-<h2>🏘️ Besoins des villageois</h2>
-<div class="card">
-<p>
-Pour satisfaire la population, il faut répondre à quatre besoins essentiels :
-eau, nourriture, services et logements.<strong>Le bonheur influence directement l'immigration et la croissance du village</strong>.
-Un premier quartier résidentiel est construit en zonant avec le pinceau. 
-</p>
-<div class="info">Les habitations se construisent de manière organique et les routes selon les chemins des villageois.Foundation est <strong>un jeu de construction très organique</strong> : ici, pas de grilles rigides !</div>
-</div>
-</section>
+    <section id="besoins" class="guide-block">
+      <h2>Besoins des villageois</h2>
+      <p>Pour satisfaire la population, il faut répondre à quatre besoins essentiels : eau, nourriture, services et logements. <strong>Le bonheur influence directement l'immigration et la croissance du village</strong>. Un premier quartier résidentiel est construit en zonant avec le pinceau.</p>
+      <div class="callout-note">
+        <strong>Urbanisme :</strong> Les habitations se construisent de manière organique et les routes selon les chemins des villageois. Foundation est <strong>un jeu de construction très organique</strong> : ici, pas de grilles rigides !
+      </div>
+    </section>
 
-<!-- PRODUCTION -->
-<section id="production">
-<h2>🪵 Production</h2>
-<div class="card">
-<p>
-Une carrière et une <strong>hutte de récolte </strong>sont mises en place pour assurer pierre et nourriture(baies).
-Grâce à la pierre, un <strong>puits</strong> est construit pour fournir de l’eau au village.
-</p>
-</div>
-</section>
+    <section id="production" class="guide-block">
+      <h2>Production</h2>
+      <p>Une carrière et une <strong>hutte de récolte</strong> sont mises en place pour assurer pierre et nourriture (baies). Grâce à la pierre, un <strong>puits</strong> est construit pour fournir de l’eau au village.</p>
+    </section>
 
-<!-- PROGRESSION -->
-<section id="progression">
-<h2>📈 Progression</h2>
-<div class="card">
-<p>
-Un marché rural est construit avec étals. Une tente, augmente la splendeur et la capacité de stockage de l'étal.
-</p>
-    <img src="foundation-marche.jpg" alt="marche" class="guide-image"><p class="caption">
-foundation-marché
-  </p>
-</div>
-</section>
+    <section id="progression" class="guide-block">
+      <h2>Progression</h2>
+      <p>Un marché rural est construit avec étals. Une tente augmente la splendeur et la capacité de stockage de l'étal.</p>
+      <img src="foundation-marche.jpg" alt="Marché rural dans Foundation" class="guide-img" loading="lazy">
+      <p class="caption">Marché rural et étals du village.</p>
+    </section>
 
-<!-- COMMERCE -->
-<section id="commerce">
-<h2>📦 Commerce</h2>
-<div class="card">
-<p>
-Une scierie permet de transformer le bois en planches.
-Avec 20 planches , la route commerciale de Northbury est débloquée, permettant ventes et achats de ressources.<p>
-Les revenus commerciaux permettent d'acheter des matériaux rares, d'étendre votre territoire et de financer la construction de bâtiments plus avancés.
-</p>
-</div>
-</section>
+    <section id="commerce" class="guide-block">
+      <h2>Commerce</h2>
+      <p>Une scierie permet de transformer le bois en planches. Avec 20 planches, la route commerciale de Northbury est débloquée, permettant ventes et achats de ressources.</p>
+      <p>Les revenus commerciaux permettent d'acheter des matériaux rares, d'étendre votre territoire et de financer la construction de bâtiments plus avancés.</p>
+    </section>
 
-<!-- OPTIMISATION -->
-<section id="optimisation">
-<h2>⚙️ Optimisation</h2>
-<div class="card">
-<p><strong>La Voie commune</strong> (ou l'arbre de progression du Village) représente le cœur du développement civil dans Foundation. 
-  Contrairement aux voies du Clergé, de la Noblesse ou du Tiers d’État qui demandent une réputation spécifique auprès des factions, la Voie commune progresse naturellement grâce à la prospérité globale de votre colonie. 
-  C'est ici que vous débloquez les structures indispensables à la vie quotidienne de vos villageois : la cabane du pêcheur, le marché aux ressources, les extensions de bâtiments ou encore les outils de production avancés.
-Le village progresse avec des améliorations de bâtiments et le développement de la pêche.
-Le marché est complété par un second étal dédié à la distribution de poissons.
-</p>
-</div>
-</section>
+    <section id="optimisation" class="guide-block">
+      <h2>Optimisation</h2>
+      <p><strong>La Voie commune</strong> (ou l'arbre de progression du Village) représente le cœur du développement civil dans Foundation. Contrairement aux voies du Clergé, de la Noblesse ou du Tiers d’État qui demandent une réputation spécifique auprès des factions, la Voie commune progresse naturellement grâce à la prospérité globale de votre colonie. C'est ici que vous débloquez les structures indispensables à la vie quotidienne de vos villageois : la cabane du pêcheur, le marché aux ressources, les extensions de bâtiments ou encore les outils de production avancés.</p>
+      <p>Le village progresse avec des améliorations de bâtiments et le développement de la pêche. Le marché est complété par un second étal dédié à la distribution de poissons.</p>
+    </section>
 
-<!-- eglise -->
-<section id="eglise">
-<h2>⚙️ Eglise</h2>
-<div class="card">
-<p> Pour le service religieux, 
-on assemble notre église rustique avec <strong>sa nef</strong>, son clocher et son entrée. Dans Foundation, qui utilise un système de construction de monuments par blocs modulaires, la nef est l'élément de base indispensable quand vous bâtissez une Église rustique ou une Église en pierre :
-C'est le corps du bâtiment : Vous devez obligatoirement poser une nef pour que le bâtiment soit considéré comme une église.
-La nef gère la capacité d'accueil.On étire le bâtiment vers le haut pour augmenter la capacité d'accueil.Le Clergé apprécie notre dévotion,ce qui booste notre estime auprès de cet ordre.  
-</p>
-  <img src="foundation-eglise.jpg" loading="lazy"alt="eglise" class="guide-image"><p class="caption">
-foundation-eglise médiévale
-  </p>
-</div>
-</section>
+    <section id="eglise" class="guide-block">
+      <h2>Église &amp; Ordres dans Foundation</h2>
+      <p>Pour le service religieux, on assemble notre église rustique avec <strong>sa nef</strong>, son clocher et son entrée. Dans Foundation, qui utilise un système de construction de monuments par blocs modulaires, la nef est l'élément de base indispensable quand vous bâtissez une Église rustique ou une Église en pierre : c'est le corps du bâtiment. Vous devez obligatoirement poser une nef pour que le bâtiment soit considéré comme une église. La nef gère la capacité d'accueil : on étire le bâtiment vers le haut pour augmenter la capacité d'accueil. Le Clergé apprécie notre dévotion, ce qui booste notre estime auprès de cet ordre.</p>
+      <img src="foundation-eglise.jpg" alt="Église médiévale modulaire dans Foundation" class="guide-img" loading="lazy">
+      <p class="caption">Église médiévale assemblée par blocs modulaires.</p>
 
-<h2>⚜️ Comprendre les ordres dans Foundation</h2>
+      <h3>Comprendre les ordres dans Foundation</h3>
+      <p>Foundation repose sur trois grandes influences : le <strong>Tiers État</strong> (le Peuple), le <strong>Royaume</strong> (la Noblesse) et le <strong>Clergé</strong>.</p>
+      <p>Chaque ordre débloque des bâtiments, des privilèges et des possibilités de développement différentes.</p>
+      <p>Maintenir un bon équilibre entre ces trois groupes est essentiel pour progresser efficacement (mais cela dépend de votre aspiration).</p>
+    </section>
 
-<div class="card">
-<p>
-Foundation repose sur trois grandes influences : le Tiers État (le Peuple), le Royaume (la Noblesse) et le Clergé.
-</p>
+    <section id="fin" class="guide-block">
+      <h2>Conclusion</h2>
+      <p>Le commerce devient véritablement rentable grâce à la vente de planches, ce qui permet de dégager une balance économique positive. Le village de Bellevue atteint alors une bonne stabilité économique et sociale. La prochaine étape logique de votre développement est la construction du manoir seigneurial et la mise en place de taxes.</p>
+    </section>
 
-<p>
-Chaque ordre débloque des bâtiments, des privilèges et des possibilités de développement différentes.
-</p>
+    <section id="faq" class="guide-block">
+      <h2>FAQ Foundation — Questions Fréquentes</h2>
 
-<p>
-Maintenir un bon équilibre entre ces trois groupes est essentiel pour progresser efficacement(mais cela dépend de votre aspiration).
-</p>
-</div>
-  
-<!-- FIN -->
-<section id="fin">
-<h2>🏁 Conclusion</h2>
-<div class="card">
-<p>
-Le commerce devient véritablement rentable grâce à la vente de planches, ce qui permet de dégager une balance économique positive. 
-  Le village de Bellevue atteint alors une bonne stabilité économique et sociale.
-  La prochaine étape logique de votre développement est la construction du manoir seigneurial et la mise en place de taxes.
-</p>
-</div>
-</section>
-<section id="faq">
-<h2>❓ Questions fréquentes</h2>
-<div class="card">
-<p><strong>Foundation ressemble à quel jeu ?</strong><br>
-C'est un mélange entre Anno et Banished, avec une touche de Manor Lords. Plus organique que Anno (pas de grille rigide), plus narratif que Banished, avec une progression par classe sociale unique au genre.</p>
-</div>
+      <div class="faq-item">
+        <h4>Foundation ressemble à quel jeu ?</h4>
+        <p>C'est un mélange entre Anno et Banished, avec une touche de Manor Lords. Plus organique que Anno (pas de grille rigide), plus narratif que Banished, avec une progression par classe sociale unique au genre.</p>
+      </div>
 
-<div class="card">
-<p><strong>Foundation est-il disponible en français ?</strong><br>
-Oui, le jeu est entièrement traduit en français .</p>
-</div>
+      <div class="faq-item">
+        <h4>Foundation est-il disponible en français ?</h4>
+        <p>Oui, le jeu est entièrement traduit en français.</p>
+      </div>
 
-<div class="card">
-<p><strong>Foundation est-il jouable en 2026 ?</strong><br>
-Oui, la version 1.0 est stable et complète. Le studio Polymorph Games continue de publier des mises à jour régulières.</p>
-</div>
+      <div class="faq-item">
+        <h4>Foundation est-il jouable en 2026 ?</h4>
+        <p>Oui, la version 1.0 est stable et complète. Le studio Polymorph Games continue de publier des mises à jour régulières.</p>
+      </div>
 
-<div class="card">
-<p><strong>Combien de temps pour finir Foundation ?</strong><br>
-Une partie complète représente entre 20 et 50 heures selon le style de jeu. Le mode libre offre une rejouabilité quasi illimitée grâce à la génération de cartes aléatoires.</p>
-</div>
+      <div class="faq-item">
+        <h4>Combien de temps pour finir Foundation ?</h4>
+        <p>Une partie complète représente entre 20 et 50 heures selon le style de jeu. Le mode libre offre une rejouabilité quasi illimitée grâce à la génération de cartes aléatoires.</p>
+      </div>
 
-<div class="card">
-<p><strong>Foundation est-il difficile ?</strong><br>
-Non, c'est un city-builder accessible. Pas de mécaniques de combat, rythme lent et présence de tutoriels.</p>
-</div>
-<div class="card">
-<p><strong>Comment installer des mods sur Foundation ?</strong><br>
-Via le navigateur de mods intégré directement dans le jeu. Les mods sont hébergés sur mod.io. Pas besoin de Steam Workshop ni d'installation manuelle.
- Par exemple,le mod Auto Accept New Immigrants: il accepte automatiquement les nouveaux habitants à leur arrivée. Par exemple, si tu es en train de gérer ton marché et qu'une vague de 5 villageois arrive au centre du village, ils sont intégrés sans que tu aies à cliquer. Simple, sans impact sur l'équilibre du jeu</p>
+      <div class="faq-item">
+        <h4>Foundation est-il difficile ?</h4>
+        <p>Non, c'est un city-builder accessible. Pas de mécaniques de combat, rythme lent et présence de tutoriels.</p>
+      </div>
 
-</div>
+      <div class="faq-item">
+        <h4>Comment installer des mods sur Foundation ?</h4>
+        <p>Via le navigateur de mods intégré directement dans le jeu. Les mods sont hébergés sur mod.io. Pas besoin de Steam Workshop ni d'installation manuelle. Par exemple, le mod <strong>Auto Accept New Immigrants</strong> accepte automatiquement les nouveaux habitants à leur arrivée : si vous êtes en train de gérer votre marché et qu'une vague de 5 villageois arrive au centre du village, ils sont intégrés sans que vous ayez à cliquer, sans impact sur l'équilibre du jeu.</p>
+      </div>
+    </section>
 
-
-</section>
-
+    <div class="grid-links">
+      <a href="guides.html" class="card-link">
+        <div class="card-title">← Tous les guides du site</div>
+        <p>Retrouvez l'ensemble des guides et dossiers disponibles sur ariagaming.fr.</p>
+        <span style="color:var(--accent); font-size:0.85rem; font-weight:500; display:inline-block; margin-top:10px;">Voir tous les guides →</span>
+      </a>
+      <a href="https://www.youtube.com/@ariagamingfr" target="_blank" rel="noopener noreferrer" class="card-link">
+        <div class="card-title">▶ Chaîne YouTube AriaGamingFR</div>
+        <p>Retrouvez mes guides vidéo, analyses de gameplay et tutoriels visuels pas à pas.</p>
+        <span style="color:var(--accent); font-size:0.85rem; font-weight:500; display:inline-block; margin-top:10px;">Voir mes vidéos →</span>
+      </a>
+    </div>
+  </article>
 </main>
 
-</div>
+<footer>
+  <span>© 2026 Aria Gaming FR · Guide non-officiel Foundation en français</span>
+</footer>
 
 </body>
 </html>
