@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>Manor Lords: Beginner's Guide (Version 0.8.117)</title>
+  <meta name="description" content="The complete guide to getting started in Manor Lords. Discover tips to optimize building maintenance, pick your perks, and nail your opening." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ariagaming.fr/en/guide-manor-lords.html" />
+  
+  <meta property="og:title" content="Manor Lords: Beginner's Guide (Version 0.8.117)" />
+  <meta property="og:description" content="Tips, economy management, and maintenance advice for the city-builder Manor Lords." />
+  <meta property="og:url" content="https://ariagaming.fr/en/guide-manor-lords.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://ariagaming.fr/manor-lords-hero.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    :root {
+      --bg: #f4f2ee;
+      --surface: #ffffff;
+      --surface-alt: #faf9f7;
+      --border: #e5e1d8;
+      --border2: #d6d0c4;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #d46212;
+      --accent2: #b54f09;
+      --tag-bg: rgba(212, 98, 18, 0.1);
+      --tag-color: #b54f09;
+      --font-head: 'Lora', Georgia, serif;
+      --font-body: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-back {
+      font-size: 0.875rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav-back:hover { color: var(--accent); }
+
+    /* Game banner */
+    .game-banner {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      background: #1c1917;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .game-banner-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.42;
+    }
+
+    .game-banner-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      background: linear-gradient(180deg, rgba(28, 25, 23, 0.15) 0%, rgba(28, 25, 23, 0.88) 100%);
+      padding: 3.5rem 2rem 2.25rem;
+    }
+
+    .game-banner-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      color: #ffffff;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(212, 98, 18, 0.22);
+      border: 1px solid rgba(255, 169, 102, 0.45);
+      color: #ffbe85;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-bottom: 1.1rem;
+    }
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ff9442;
+    }
+
+    h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2.1rem, 5vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.85rem;
+      color: #ffffff;
+    }
+
+    .banner-sub {
+      font-size: 1.05rem;
+      color: #e7e5e4;
+      max-width: 680px;
+    }
+
+    .banner-updated {
+      font-size: 0.85rem;
+      color: #d6d3d1;
+      margin-top: 1rem;
+    }
+    .banner-updated time { font-weight: 500; color: #ffffff; }
+
+    /* Main article card */
+    .article-wrapper {
+      max-width: 900px;
+      margin: -1.75rem auto 3.5rem;
+      padding: 0 1.25rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 10px 30px rgba(28, 25, 23, 0.06);
+    }
+
+    .intro-block {
+      margin-bottom: 2rem;
+    }
+
+    .video-under-intro {
+      margin: 2rem 0 2.5rem;
+      padding: 1.5rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .video-frame-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 1rem 0;
+    }
+
+    .video-frame-wrap iframe {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+
+    /* Compact quick-answers FAQ */
+    .compact-faq {
+      background: var(--surface-alt);
+      border: 1px solid var(--border2);
+      border-radius: 12px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .compact-faq h2 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.35rem;
+      color: var(--accent2);
+    }
+
+    .faq-jump {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-jump a {
+      color: var(--accent2);
+      font-weight: 500;
+    }
+
+    .faq-jump a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .compact-faq .quick-answer {
+      border-left: 3px solid var(--accent);
+      background: var(--surface);
+      padding: 0.8rem 1rem;
+      margin-bottom: 0.75rem;
+      border-radius: 0 8px 8px 0;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .compact-faq .quick-answer:last-child {
+      margin-bottom: 0;
+    }
+
+    .compact-faq h3 {
+      margin: 0 0 0.3rem 0;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    .compact-faq p {
+      margin: 0 0 0.45rem 0;
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .compact-faq p:last-child {
+      margin-bottom: 0;
+    }
+
+    .compact-faq p a {
+      color: var(--accent2);
+      font-weight: 500;
+      text-decoration: underline;
+    }
+
+    /* Historical context box */
+    .history-section {
+      margin-bottom: 2.5rem;
+    }
+
+    .history-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border2);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .history-box h2 {
+      font-size: 1.65rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .history-box h3 {
+      margin-top: 1.5rem;
+    }
+
+    .history-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .guide-img {
+      width: 100%;
+      height: auto;
+      max-height: 400px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border2);
+      margin: 1.5rem 0;
+      display: block;
+    }
+
+    section {
+      margin: 0;
+      padding: 0;
+    }
+
+    .seo-container {
+      background: transparent;
+      border: 0;
+      padding: 0;
+    }
+
+    h2 {
+      font-family: var(--font-head);
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    h3 {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-top: 1.8rem;
+      margin-bottom: 0.6rem;
+      color: var(--accent2);
+    }
+
+    h4 {
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: 0.98rem;
+    }
+
+    p strong { color: var(--text); }
+
+    .grid-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 2.5rem;
+    }
+
+    .card-link {
+      background: var(--surface-alt);
+      border: 1px solid var(--border2);
+      padding: 1.5rem;
+      border-radius: 12px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card-link:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .card-title {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+    }
+
+    @media (max-width: 650px) {
+      .article-card { padding: 1.5rem; }
+      .history-box { padding: 1.25rem; }
+      .grid-links { grid-template-columns: 1fr; }
+      .game-banner { min-height: 300px; }
+    }
+  </style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Manor Lords: Beginner's Guide (Version 0.8.117)",
+  "description": "The complete guide to getting started in Manor Lords. Discover tips to optimize building maintenance, pick your perks, and nail your opening.",
+  "image": "https://ariagaming.fr/manor-lords-hero.png",
+  "url": "https://ariagaming.fr/en/guide-manor-lords.html",
+  "dateModified": "2026-12-06",
+  "author": {
+    "@type": "Person",
+    "name": "AriaGaming",
+    "url": "https://www.youtube.com/@ariagamingfr"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ariagaming.fr",
+    "url": "https://ariagaming.fr/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ariagaming.fr/logo.png"
+    }
+  },
+  "genre": "Video Game Guide",
+  "inLanguage": "en"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Manor Lords: Complete Beginner's Guide (Update)",
+  "description": "Complete guide to starting your medieval settlement in Manor Lords, updated with the farming overhaul.",
+  "thumbnailUrl": "https://img.youtube.com/vi/qw-bMOWyV58/maxresdefault.jpg",
+  "uploadDate": "2026-12-06",
+  "contentUrl": "https://www.youtube.com/watch?v=qw-bMOWyV58",
+  "embedUrl": "https://www.youtube.com/embed/qw-bMOWyV58",
+  "author": {
+    "@type": "Person",
+    "name": "AriaGaming",
+    "url": "https://www.youtube.com/@ariagamingfr"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Manor Lords – Beginner's Guide (Previous Version)",
+  "description": "How to start your medieval town in Manor Lords. Complete guide.",
+  "thumbnailUrl": "https://img.youtube.com/vi/7Lde4aejgqY/maxresdefault.jpg",
+  "uploadDate": "2026-05-01",
+  "duration": "PT32M15S",
+  "contentUrl": "https://www.youtube.com/watch?v=7Lde4aejgqY",
+  "embedUrl": "https://www.youtube.com/embed/7Lde4aejgqY",
+  "author": {
+    "@type": "Person",
+    "name": "AriaGaming",
+    "url": "https://www.youtube.com/@ariagamingfr"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are the first buildings to construct in Manor Lords (0.8.117)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You start with 8 Timber. Build a Logging Camp first, followed by a Granary (to shelter bread before rain) and 2 Burgage Plots. Follow up with 3 more Burgage Plots to avoid approval penalties."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should you start farming in Year 1 in Manor Lords (0.8.117)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is ideal for stocking up the granary before winter. Lay out a 0.5 morgen oat field, making sure it is plowed and sown before June 1 (1 family / 0.5 morgen / month rule). Save larger fields for later when you have more workforce: the game recommends fields around 1 morgen for efficiency."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I don't have fertile land for oats. How do I avoid famine?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Build harvesting buildings matching your region's resources (fishing, hunting, or foraging). Also set up vegetable plots in Burgage Plot backyards (requires planks and regional wealth). Keep in mind: the bigger the plot, the higher the seed cost. Plan vegetable harvests before winter and consider pig farms for passive meat output."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I earn wealth easily in Manor Lords?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Build a Trading Post to export your surpluses (start with planks, as production is very fast). Burgage Plots generate passive wealth starting at Level 2 (or Level 1 with the right perk), and you can also raid bandit camps with around 20 spearmen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a great tip for early-game wealth?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pick the Regensburg Guild: it grants passive regional wealth starting at Level 1 Burgage Plots and reduces Burgage Plot upgrade costs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good opening tip in Manor Lords?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Order a second ox quickly before the first one gets overwhelmed. Don't forget a hitching post (or small stable). Oxen are essential for hauling timber to construction sites, the logging camp, the sawpit, and fast field plowing."
+      }
+    }
+  ]
+}
+</script>
+  
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="https://ariagaming.fr/" class="nav-logo">ARIAGAMING<span>.FR</span></a>
+  <a href="https://ariagaming.fr/" class="nav-back">← Back to site</a>
+</nav>
+
+<header class="game-banner">
+  <img src="manor-lords-hero.png" alt="Manor Lords Guide - medieval village under construction" class="game-banner-img" loading="eager">
+  <div class="game-banner-overlay">
+    <div class="game-banner-inner">
+      <div class="hero-tag">Strategy Guide · City-Builder</div>
+      <h1>Manor Lords: Beginner's Guide</h1>
+      <p class="banner-sub">Essential foundations to prevent famine, secure your resources, and survive your first winter.</p>
+      <p class="banner-updated">Updated <time datetime="2026-12-06">December 6, 2026</time> – version 0.8.117</p>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrapper">
+  <article class="article-card">
+    <div class="intro-block">
+      <p><strong>Summary:</strong> This guide on <strong>ariagaming.fr</strong> brings together key milestones to start strong in <em>Manor Lords</em>: build order, Year 1 oat sowing, regional wealth, and perk choices. Use the quick answers below or watch the video walkthrough step by step.</p>
+      <img src="manor-lords-hero.png" alt="Medieval Franconian village under construction in Manor Lords" class="guide-img" loading="lazy">
+    </div>
+
+    <div class="video-under-intro">
+      <div style="background: linear-gradient(180deg, rgba(212, 98, 18, 0.12) 0%, rgba(212, 98, 18, 0.03) 100%); border: 1.5px solid var(--accent); border-radius: 14px; padding: 1.5rem; margin-bottom: 1.5rem;">
+        <span style="display: inline-block; background: var(--accent); color: #fff; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 4px 10px; border-radius: 5px; margin-bottom: 10px; letter-spacing: 0.04em;">New Updated Guide</span>
+        <h3 style="margin-top: 0; margin-bottom: 14px; color: var(--accent2); font-size: 1.2rem;">Complete Beginner's Guide (Update &amp; Farming Overhaul)</h3>
+        <div class="video-frame-wrap">
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/qw-bMOWyV58" title="Manor Lords: Complete Beginner's Guide (Update) - ariagaming.fr" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 8px; border: 1px solid rgba(212, 98, 18, 0.45);"></iframe>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 0; margin-bottom: 0.4rem; font-size: 1.05rem;">Previous Guide Version</h3>
+      <div class="video-frame-wrap">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/7Lde4aejgqY" title="Manor Lords Guide (previous version) - ariagaming.fr" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <section class="compact-faq" aria-label="Manor Lords Quick Answers">
+      <h2>⚡ Quick Answers · Version 0.8.117</h2>
+
+      <div class="faq-jump" aria-label="Quick navigation">
+        <a href="#q-ordre">1. Build order</a> ·
+        <a href="#q-agri">2. Year 1 farming</a> ·
+        <a href="#q-famine">3. Avoiding famine</a> ·
+        <a href="#q-richesse">4. Earning wealth</a> ·
+        <a href="#q-attributs">5. Wealth tip / Perks</a> ·
+        <a href="#q-boeuf">6. Second ox tip</a>
+      </div>
+
+      <div id="q-ordre" class="quick-answer">
+        <h3>What are the first buildings to construct?</h3>
+        <p>You start with <strong>8 Timber</strong>. Build a <strong>Logging Camp</strong> first, followed by a <strong>Granary</strong> (to shelter bread before rain) and <strong>2 Burgage Plots</strong>. Follow up with <strong>3 more Burgage Plots</strong> to avoid approval penalties.</p>
+      </div>
+
+      <div id="q-agri" class="quick-answer">
+        <h3>Should you start farming in Year 1?</h3>
+        <p>It is ideal for stocking up the granary before winter. Lay out a <strong>0.5 morgen</strong> oat field, making sure it is <strong>plowed and sown before June 1</strong> (<strong>1 family / 0.5 morgen / month</strong> rule). Save larger fields for later when you have more workforce: the game recommends fields around <strong>1 morgen</strong> for efficiency.</p>
+        <p>A <a href="manor-lords-agriculture.html">more detailed farming guide</a> is available on the site.</p>
+      </div>
+
+      <div id="q-famine" class="quick-answer">
+        <h3>I don't have fertile land for oats. How do I avoid famine?</h3>
+        <p>Build harvesting buildings matching your region's resources (<strong>fishing, hunting, or foraging</strong>). Also set up <strong>vegetable plots</strong> in Burgage Plot backyards (requires planks and regional wealth). Keep in mind: the bigger the plot, the higher the seed cost. Plan vegetable harvests before winter and consider <strong>pig farms</strong> for passive meat output.</p>
+      </div>
+
+      <div id="q-richesse" class="quick-answer">
+        <h3>I need funds to plant cabbages. How can I earn wealth easily?</h3>
+        <p>Build a <strong>Trading Post</strong> to export your surpluses (start with <strong>planks</strong>, as production is very fast). Burgage Plots generate passive wealth starting at <strong>Level 2</strong> (or Level 1 with the right perk), and you can also <strong>raid bandit camps</strong> with around <strong>20 spearmen</strong>.</p>
+      </div>
+
+      <div id="q-attributs" class="quick-answer">
+        <h3>I'm new and struggling to get wealth in the early game—any quick tip?</h3>
+        <p>Pick the <strong>Regensburg Guild</strong>: it grants <strong>passive regional wealth starting at Level 1 Burgage Plots</strong> and reduces Burgage Plot <em>upgrade</em> costs.</p>
+      </div>
+
+      <div id="q-boeuf" class="quick-answer">
+        <h3>Any good opening tip?</h3>
+        <p>Order a <strong>second ox</strong> quickly before the first one gets overwhelmed. Don't forget a <strong>hitching post</strong> (or small stable). Oxen are essential for hauling timber to construction sites, the logging camp, the sawpit, and fast field plowing.</p>
+      </div>
+    </section>
+
+    <section class="history-section">
+      <!-- HISTORICAL CONTEXT BOX -->
+      <div class="history-box">
+        <h2>Historical Context of Manor Lords: Franconia and the Middle Ages</h2>
+        <p><strong>Manor Lords</strong> immerses us in late <strong>14th-century Franconia</strong>. What is Franconia, exactly?</p>
+        <p>It is a real historical region in southern Germany, corresponding today to the northern part of Bavaria. In the game, you'll recognize its signature architecture, such as half-timbered houses, castles, and medieval churches.</p> 
+        
+        <p style="margin-top: 1.25rem;">To grasp the gameplay, keep two pillars of this era in mind:</p>
+        <ul style="list-style: none; margin-bottom: 1.75rem;">
+          <li style="margin-bottom: 12px; color: var(--muted); font-size: 0.98rem; padding-left: 15px; border-left: 2px solid var(--accent);"><strong style="color: var(--text);">The Holy Roman Empire:</strong> At that time, Franconia belonged to this vast empire where central authority was very weak. The result? Local lords (like you in the game) constantly clashed to claim territory and seize neighboring resources.</li>
+          <li style="margin-bottom: 12px; color: var(--muted); font-size: 0.98rem; padding-left: 15px; border-left: 2px solid var(--accent);"><strong style="color: var(--text);">An unforgiving climate:</strong> It is a Central European region with dense forests, rolling hills, and sharply defined seasons. Expect ideal summers for farming, alongside harsh, snowy winters that show your settlement no mercy.</li>
+        </ul>
+
+        <h3>Behind the Scenes: Slavic Magic's Passion Project</h3>
+        <p>Behind the phenomenal success of <em>Manor Lords</em> isn't a multi-million-dollar studio, but a near-solo achievement. For years, the game was developed by a single person: <strong>Grzegorz Styczeń</strong>, a Polish indie developer and founder of <strong>Slavic Magic</strong>.</p>
+        <p>Today, even though Slavic Magic has brought on extra hands to roll out major updates—true overhauls like building maintenance or the perk tree—the game still carries the spirit of a passion project. That close, community-driven development is precisely what makes this city-builder stand out.</p>
+      </div>
+
+      <hr style="border: 0; border-top: 1px solid var(--border); margin-bottom: 2.5rem;">
+    </section>
+
+    <section class="guide-section">
+      <div class="seo-container">
+        <h2>Key Mechanics to Go the Distance</h2>
+        <p>In <em>Manor Lords</em>, logistics and family approval shape your progression. Here is how to structure your priorities over time.</p>
+
+        <h3 style="margin-top: 2rem;">Video Chapters (Previous Version)</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-bottom: 2.25rem;">
+          <a href="https://www.youtube.com/watch?v=7Lde4aejgqY&amp;t=0s" target="_blank" rel="noopener noreferrer" style="background: var(--surface-alt); border: 1px solid var(--border2); padding: 12px 16px; border-radius: 8px; transition: transform 0.2s, border-color 0.2s; display: flex; align-items: center; gap: 10px;">
+            <span style="font-family: var(--font-head); color: var(--accent); font-weight: 700; min-width: 50px;">00:00</span>
+            <span style="font-size: 0.9rem; color: var(--muted);">Mode and map selection</span>
+          </a>
+          <a href="https://www.youtube.com/watch?v=7Lde4aejgqY&amp;t=175s" target="_blank" rel="noopener noreferrer" style="background: var(--surface-alt); border: 1px solid var(--border2); padding: 12px 16px; border-radius: 8px; transition: transform 0.2s, border-color 0.2s; display: flex; align-items: center; gap: 10px;">
+            <span style="font-family: var(--font-head); color: var(--accent); font-weight: 700; min-width: 50px;">02:55</span>
+            <span style="font-size: 0.9rem; color: var(--muted);">Optimal build order</span>
+          </a>
+          <a href="https://www.youtube.com/watch?v=7Lde4aejgqY&amp;t=300s" target="_blank" rel="noopener noreferrer" style="background: var(--surface-alt); border: 1px solid var(--border2); padding: 12px 16px; border-radius: 8px; transition: transform 0.2s, border-color 0.2s; display: flex; align-items: center; gap: 10px;">
+            <span style="font-family: var(--font-head); color: var(--accent); font-weight: 700; min-width: 50px;">05:00</span>
+            <span style="font-size: 0.9rem; color: var(--muted);">Building maintenance</span>
+          </a>
+          <a href="https://www.youtube.com/watch?v=7Lde4aejgqY&amp;t=595s" target="_blank" rel="noopener noreferrer" style="background: var(--surface-alt); border: 1px solid var(--border2); padding: 12px 16px; border-radius: 8px; transition: transform 0.2s, border-color 0.2s; display: flex; align-items: center; gap: 10px;">
+            <span style="font-family: var(--font-head); color: var(--accent); font-weight: 700; min-width: 50px;">09:55</span>
+            <span style="font-size: 0.9rem; color: var(--muted);">Setting up the marketplace</span>
+          </a>
+          <a href="https://www.youtube.com/watch?v=7Lde4aejgqY&amp;t=690s" target="_blank" rel="noopener noreferrer" style="background: var(--surface-alt); border: 1px solid var(--border2); padding: 12px 16px; border-radius: 8px; transition: transform 0.2s, border-color 0.2s; display: flex; align-items: center; gap: 10px;">
+            <span style="font-family: var(--font-head); color: var(--accent); font-weight: 700; min-width: 50px;">11:30</span>
+            <span style="font-size: 0.9rem; color: var(--muted);">Origin perk and environment</span>
+          </a>
+          <a href="https://www.youtube.com/watch?v=7Lde4aejgqY&amp;t=1460s" target="_blank" rel="noopener noreferrer" style="background: var(--surface-alt); border: 1px solid var(--border2); padding: 12px 16px; border-radius: 8px; transition: transform 0.2s, border-color 0.2s; display: flex; align-items: center; gap: 10px;">
+            <span style="font-family: var(--font-head); color: var(--accent); font-weight: 700; min-width: 50px;">24:20</span>
+            <span style="font-size: 0.9rem; color: var(--muted);">Trading post and church</span>
+          </a>
+          <a href="https://www.youtube.com/watch?v=7Lde4aejgqY&amp;t=1727s" target="_blank" rel="noopener noreferrer" style="background: var(--surface-alt); border: 1px solid var(--border2); padding: 12px 16px; border-radius: 8px; transition: transform 0.2s, border-color 0.2s; display: flex; align-items: center; gap: 10px;">
+            <span style="font-family: var(--font-head); color: var(--accent); font-weight: 700; min-width: 50px;">28:47</span>
+            <span style="font-size: 0.9rem; color: var(--muted);">Small village level</span>
+          </a>
+        </div>
+
+        <h3>1. Nailing Your Start and Setting Priorities</h3>
+        <p>Place your initial Burgage Plots, Logging Camp, and Granary thoughtfully to shelter supplies before bad weather hits. Housing every family promptly prevents the approval penalty that stops new settlers from arriving.</p>
+        
+        <h3>2. Mastering Maintenance and the Perk Tree</h3>
+        <p>This guide reflects recent game updates, including building maintenance and spending development points (perks) to unlock trade or advanced farming mechanics.</p>
+        
+        <img src="manor-lords-economie.png" alt="Economy and resource management screen in Manor Lords" class="guide-img" loading="lazy">
+
+        <h3>3. Stabilizing the Economy and Managing Families</h3>
+        <p>Divide your families across raw production, storage, and Burgage Plot extensions (vegetable plots, chicken coops, or artisan workshops) to build a resilient economy and raise a retinue or militia.</p>
+
+        <div class="grid-links">
+          <a href="https://www.youtube.com/@ariagamingfr" target="_blank" rel="noopener noreferrer" class="card-link">
+            <div class="card-title">▶ ariagaming.fr YouTube Channel</div>
+            <p>Find my video reviews, gameplay breakdowns, and step-by-step visual tutorials on <strong>ariagaming.fr</strong> so you don't miss a thing.</p>
+            <span style="color:var(--accent); font-size:0.85rem; font-weight:500; display:inline-block; margin-top:10px;">Watch my videos →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <span>© 2026 ariagaming.fr · Unofficial Manor Lords Guide</span>
+</footer>
+
+</body>
+</html>
