@@ -389,7 +389,31 @@
       color: var(--muted);
       background: var(--surface-alt);
     }
+.nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
 
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: var(--tag-bg);
+      color: var(--accent2);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .lang-switch:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
     @media (max-width: 650px) {
       .article-card { padding: 1.5rem; }
       .history-box { padding: 1.25rem; }
