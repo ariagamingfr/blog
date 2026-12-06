@@ -13,28 +13,29 @@
   <meta property="og:description" content="Astuces, gestion de l'économie et astuces de maintenance pour le city-builder Manor Lords." />
   <meta property="og:url" content="https://ariagaming.fr/guide-manor-lords.html" />
   <meta property="og:type" content="article" />
-<meta property="og:image" content="https://ariagaming.fr/manor-lords-hero.png" />
+  <meta property="og:image" content="https://ariagaming.fr/manor-lords-hero.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
   
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     
     :root {
-      --bg: #0d0b0a;
-      --bg2: #161210;
-      --bg3: #1e1916;
-      --border: rgba(255,255,255,0.07);
-      --border2: rgba(255,255,255,0.12);
-      --text: #f2ede8;
-      --muted: #8a8178;
-      --accent: #e8721a;
-      --accent2: #cc5f0e;
-      --tag-bg: rgba(232,114,26,0.1);
-      --tag-color: #e8721a;
-      --font-head: 'Syne', sans-serif;
-      --font-body: 'DM Sans', sans-serif;
+      --bg: #f4f2ee;
+      --surface: #ffffff;
+      --surface-alt: #faf9f7;
+      --border: #e5e1d8;
+      --border2: #d6d0c4;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #d46212;
+      --accent2: #b54f09;
+      --tag-bg: rgba(212, 98, 18, 0.1);
+      --tag-color: #b54f09;
+      --font-head: 'Lora', Georgia, serif;
+      --font-body: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     body {
@@ -42,7 +43,7 @@
       color: var(--text);
       font-family: var(--font-body);
       font-size: 16px;
-      line-height: 1.6;
+      line-height: 1.65;
       min-height: 100vh;
     }
 
@@ -52,58 +53,145 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(13,13,15,0.88);
-      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 0 2rem;
-      height: 56px;
+      height: 58px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .nav-logo { font-family: var(--font-head); font-weight: 700; font-size: 1rem; }
+    .nav-logo {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
     .nav-logo span { color: var(--accent); }
 
-    .hero {
-      padding: 6rem 2rem 2rem;
+    .nav-back {
+      font-size: 0.875rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav-back:hover { color: var(--accent); }
+
+    /* Bandeau du jeu */
+    .game-banner {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      background: #1c1917;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .game-banner-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.42;
+    }
+
+    .game-banner-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      background: linear-gradient(180deg, rgba(28, 25, 23, 0.15) 0%, rgba(28, 25, 23, 0.88) 100%);
+      padding: 3.5rem 2rem 2.25rem;
+    }
+
+    .game-banner-inner {
       max-width: 900px;
       margin: 0 auto;
+      color: #ffffff;
     }
 
     .hero-tag {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: var(--tag-bg);
-      border: 1px solid rgba(232,114,26,0.2);
-      color: var(--tag-color);
+      gap: 7px;
+      background: rgba(212, 98, 18, 0.22);
+      border: 1px solid rgba(255, 169, 102, 0.45);
+      color: #ffbe85;
       font-size: 0.75rem;
       font-weight: 500;
       text-transform: uppercase;
+      letter-spacing: 0.04em;
       padding: 5px 12px;
       border-radius: 100px;
-      margin-bottom: 2rem;
+      margin-bottom: 1.1rem;
     }
-    .hero-tag::before { content: ''; display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ff9442;
+    }
 
     h1 {
       font-family: var(--font-head);
-      font-size: clamp(2.3rem, 6vw, 4rem);
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.5rem;
+      font-size: clamp(2.1rem, 5vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.85rem;
+      color: #ffffff;
     }
-    h1 em { font-style: normal; color: var(--accent); }
 
-    .hero-sub {
-      font-size: 1.1rem;
-      color: var(--muted);
-      max-width: 650px;
-      margin-bottom: 1.5rem;
+    .banner-sub {
+      font-size: 1.05rem;
+      color: #e7e5e4;
+      max-width: 680px;
     }
-    
+
+    /* Bloc blanc principal de l'article */
+    .article-wrapper {
+      max-width: 900px;
+      margin: -1.75rem auto 3.5rem;
+      padding: 0 1.25rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 10px 30px rgba(28, 25, 23, 0.06);
+    }
+
+    .intro-block {
+      margin-bottom: 2rem;
+    }
+
+    .video-under-intro {
+      margin: 2rem 0 2.5rem;
+      padding: 1.5rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .video-frame-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 1rem 0;
+    }
+
+    .video-frame-wrap iframe {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+
     .guide-img {
       width: 100%;
       height: auto;
@@ -116,21 +204,49 @@
     }
 
     section {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 2rem 4rem;
+      margin: 0;
+      padding: 0;
     }
 
     .seo-container {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2.5rem;
+      background: transparent;
+      border: 0;
+      padding: 0;
     }
 
-    h2 { font-family: var(--font-head); font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem; color: var(--text); }
-    h3 { font-family: var(--font-head); font-size: 1.15rem; font-weight: 600; margin-top: 1.8rem; margin-bottom: 0.5rem; color: var(--accent); }
-    p { color: var(--muted); margin-bottom: 1rem; font-size: 0.95rem; }
+    h2 {
+      font-family: var(--font-head);
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    h3 {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-top: 1.8rem;
+      margin-bottom: 0.6rem;
+      color: var(--accent2);
+    }
+
+    h4 {
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: 0.98rem;
+    }
+
+    p strong { color: var(--text); }
 
     .grid-links {
       display: grid;
@@ -140,22 +256,45 @@
     }
 
     .card-link {
-      background: var(--bg3);
+      background: var(--surface-alt);
       border: 1px solid var(--border2);
       padding: 1.5rem;
       border-radius: 12px;
       transition: transform 0.2s, border-color 0.2s;
     }
-    .card-link:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .card-link:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
 
-    .card-title { font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .card-title {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .faq-item {
+      margin-bottom: 1.25rem;
+    }
     
-    footer { border-top: 1px solid var(--border); padding: 2rem; text-align: center; font-size: 0.8rem; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+    }
 
-    @media (max-width: 600px) {
+    @media (max-width: 650px) {
+      .article-card { padding: 1.5rem; }
       .grid-links { grid-template-columns: 1fr; }
+      .game-banner { min-height: 300px; }
     }
   </style>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -200,129 +339,143 @@
 
 <nav>
   <a href="index.html" class="nav-logo">ARIAGAMING<span>FR</span></a>
-  <a href="index.html" style="font-size: 0.85rem; color: var(--muted);">← Retour au site</a>
+  <a href="index.html" class="nav-back">← Retour au site</a>
 </nav>
 
-<div class="hero">
-  <div class="hero-tag">Guide stratégique · City-Builder</div>
-  <h1>MANOR LORDS Guide débutant</h1>
-  <p><strong>Résumé :</strong> Ce guide Manor Lords explique comment bien débuter, éviter la famine, optimiser votre économie et survivre aux premières saisons dans ce city-builder médiéval exigeant.</p>
-  <p class="hero-sub">Votre village ne survit pas aux premières saisons ou à l'hiver ? Découvrez les stratégies indispensables en français pour faire prospérer votre village.</p>
-  
-  <!-- CORRECTION EN .PNG ICI -->
-  <img src="manor-lords-hero.png" alt="Manor Lords Guide FR - village médiéval en construction" class="guide-img" loading="lazy">
-</div>
-
-<section class="history-section">
-  <!-- BLOC CONTEXTE ET HISTOIRE  -->
-  <div style="margin-bottom: 3.5rem; padding: 1rem 0;">
-    <h2 style="font-size: 1.8rem; margin-bottom: 1.5rem;">Contexte historique de Manor Lords : Franconie et Moyen Âge</h2>
-    <p><strong>Manor Lords</strong> nous plonge à la fin du <strong>XIVe siècle en Franconie</strong>. Mais au fait, qu’est-ce que la Franconie ?</p>
-    <p>C’est une région historique bien réelle située dans le sud de l'Allemagne, qui correspond aujourd'hui à la partie nord de la Bavière. Dans le jeu, on retrouve d'ailleurs toute l'architecture typique de cette région, comme les magnifiques maisons à colombages, les châteaux et les églises médiévales.</p> 
-    
-    <p style="margin-top: 1.5rem;">Pour bien comprendre le gameplay, il faut retenir deux piliers de cette époque :</p>
-    <ul style="list-style: none; margin-bottom: 2rem;">
-      <li style="margin-bottom: 12px; color: var(--muted); font-size: 0.95rem; padding-left: 15px; border-left: 2px solid var(--accent);"><strong style="color: var(--text);">Le Saint-Empire romain germanique :</strong> À cette époque, la Franconie fait partie de cet immense empire où le pouvoir central est très faible. Résultat ? Les seigneurs locaux (comme vous dans le jeu) se font constamment la guerre pour gratter des territoires et s'emparer des ressources du voisin.</li>
-      <li style="margin-bottom: 12px; color: var(--muted); font-size: 0.95rem; padding-left: 15px; border-left: 2px solid var(--accent);"><strong style="color: var(--text);">Un climat impitoyable :</strong> C'est une région d'Europe centrale avec des forêts denses, des collines et surtout des saisons ultra-marquées. Attendez-vous à des étés parfaits pour l'agriculture, mais surtout à des hivers rudes et enneigés qui ne feront aucun cadeau à votre village.</li>
-    </ul>
-
-    <h3 style="margin-top: 2rem;">Des coulisses uniques : Le projet passionné de Slavic Magic</h3>
-    <p>Derrière le succès phénoménal de <em>Manor Lords</em>, il n'y a pas un studio aux millions de dollars, mais un exploit presque solo. Pendant des années, le jeu a été développé par une seule personne : <strong>Grzegorz Styczeń</strong>, un développeur indépendant polonais créateur du studio <strong>Slavic Magic</strong>.</p>
-    <p>Aujourd'hui, même si Slavic Magic s'est entouré de quelques renforts pour déployer les mises à jour majeures, véritables refontes (comme le système de maintenance ou les arbres de Perks), le jeu conserve cette âme de projet passionné. C'est précisément ce développement unique, très à l'écoute de la communauté, qui fait de ce city-builder une véritable pépite.</p>
-  </div>
-
-  <hr style="border: 0; border-top: 1px solid var(--border); margin-bottom: 3.5rem;">
-</section>
-<section class="guide-section">
-  
-  <div class="seo-container">
-    <h2>Comment bien débuter sur Manor Lords </h2>
-    <p>Manor Lords est un city-builder médiéval exigeant où la logistique et le bonheur de vos villageois dictent votre réussite. Pour vous éviter la famine dès la première année, j'ai condensé les mécaniques fondamentales du jeu.</p>
-
-<div style="background: linear-gradient(180deg, rgba(232, 114, 26, 0.14) 0%, rgba(232, 114, 26, 0.04) 100%); border: 1.5px solid var(--accent); border-radius: 14px; padding: 1.75rem; margin: 30px 0;">
-  <span style="display: inline-block; background: var(--accent); color: #fff; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 4px 10px; border-radius: 5px; margin-bottom: 10px; letter-spacing: 0.04em;">Nouveau guide mise à jour</span>
-  <h3 style="margin-top: 0; margin-bottom: 14px; color: #ff9442; font-size: 1.25rem;">Guide complet pour bien débuter (Update & Refonte agricole)</h3>
-  <div style="display: flex; justify-content: center; margin-bottom: 20px;">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/qw-bMOWyV58" title="Manor Lords : Le guide complet pour bien débuter (Update) - AriaGamingFr" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 8px; border: 1px solid rgba(232, 114, 26, 0.45);"></iframe>
-  </div>
-
-  
-</div>
-
-<div style="display: flex; justify-content: center; margin: 30px 0;">
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/7Lde4aejgqY" title="Guide Manor Lords - AriaGamingFr" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-</div>
-
-    <h3 style="margin-top: 2.5rem;">Chapitres de la vidéo</h3>
-    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 2.5rem;">
-      <a href="https://www.youtube.com/watch?v=7Lde4aejgqY&t=0s" target="_blank" style="background: var(--bg3); border: 1px solid var(--border2); padding: 12px 16px; border-radius: 8px; transition: transform 0.2s, border-color 0.2s; display: flex; align-items: center; gap: 10px;">
-        <span style="font-family: var(--font-head); color: var(--accent); font-weight: 600; min-width: 50px;">00:00</span>
-        <span style="font-size: 0.9rem; color: var(--muted);">Choix du mode et de la carte</span>
-      </a>
-      <a href="https://www.youtube.com/watch?v=7Lde4aejgqY&t=175s" target="_blank" style="background: var(--bg3); border: 1px solid var(--border2); padding: 12px 16px; border-radius: 8px; transition: transform 0.2s, border-color 0.2s; display: flex; align-items: center; gap: 10px;">
-        <span style="font-family: var(--font-head); color: var(--accent); font-weight: 600; min-width: 50px;">02:55</span>
-        <span style="font-size: 0.9rem; color: var(--muted);">Ordre de construction optimal</span>
-      </a>
-      <a href="https://www.youtube.com/watch?v=7Lde4aejgqY&t=300s" target="_blank" style="background: var(--bg3); border: 1px solid var(--border2); padding: 12px 16px; border-radius: 8px; transition: transform 0.2s, border-color 0.2s; display: flex; align-items: center; gap: 10px;">
-        <span style="font-family: var(--font-head); color: var(--accent); font-weight: 600; min-width: 50px;">05:00</span>
-        <span style="font-size: 0.9rem; color: var(--muted);">Maintenance des bâtiments</span>
-      </a>
-      <a href="https://www.youtube.com/watch?v=7Lde4aejgqY&t=595s" target="_blank" style="background: var(--bg3); border: 1px solid var(--border2); padding: 12px 16px; border-radius: 8px; transition: transform 0.2s, border-color 0.2s; display: flex; align-items: center; gap: 10px;">
-        <span style="font-family: var(--font-head); color: var(--accent); font-weight: 600; min-width: 50px;">09:55</span>
-        <span style="font-size: 0.9rem; color: var(--muted);">Mise en place du marché</span>
-      </a>
-      <a href="https://www.youtube.com/watch?v=7Lde4aejgqY&t=690s" target="_blank" style="background: var(--bg3); border: 1px solid var(--border2); padding: 12px 16px; border-radius: 8px; transition: transform 0.2s, border-color 0.2s; display: flex; align-items: center; gap: 10px;">
-        <span style="font-family: var(--font-head); color: var(--accent); font-weight: 600; min-width: 50px;">11:30</span>
-        <span style="font-size: 0.9rem; color: var(--muted);">Perk d'origine et environnement</span>
-      </a>
-      <a href="https://www.youtube.com/watch?v=7Lde4aejgqY&t=1460s" target="_blank" style="background: var(--bg3); border: 1px solid var(--border2); padding: 12px 16px; border-radius: 8px; transition: transform 0.2s, border-color 0.2s; display: flex; align-items: center; gap: 10px;">
-        <span style="font-family: var(--font-head); color: var(--accent); font-weight: 600; min-width: 50px;">24:20</span>
-        <span style="font-size: 0.9rem; color: var(--muted);">Comptoir commercial et église</span>
-      </a>
-      <a href="https://www.youtube.com/watch?v=7Lde4aejgqY&t=1727s" target="_blank" style="background: var(--bg3); border: 1px solid var(--border2); padding: 12px 16px; border-radius: 8px; transition: transform 0.2s, border-color 0.2s; display: flex; align-items: center; gap: 10px;">
-        <span style="font-family: var(--font-head); color: var(--accent); font-weight: 600; min-width: 50px;">28:47</span>
-        <span style="font-size: 0.9rem; color: var(--muted);">Niveau village moyen</span>
-      </a>
-    </div>
-    <h3>1. Réussir son départ et définir ses priorités</h3>
-    <p>L'ordre de construction est crucial. Apprenez à placer stratégiquement vos premières censives, votre camp de bûcherons et votre grenier pour protéger vos ressources des intempéries. Évitez les sans-logis, car cela fait baisser la popularité du village et bloque l'immigration. De plus, la pluie peut détruire votre stock de pain s'il n'est pas protégé.</p>
-    
-    <h3>2. Maîtriser la mise à jour de maintenance et l'arbre de Perks</h3>
-    <p>Le jeu évolue régulièrement. Ce guide prend pleinement en compte les dernières mises à jour du gameplay, notamment le système de maintenance et l'attribution des points de développement (perks) essentiels pour débloquer les mécaniques de commerce ou d'agriculture avancée.</p>
-    
-    <!-- CORRECTION EN .PNG ICI -->
-    <img src="manor-lords-economie.png" alt="Gestion de l'économie et des ressources sur Manor Lords" class="guide-img" loading="lazy">
-
-    <h3>3. Stabiliser l'économie et la gestion des familles</h3>
-    <p>Comprenez comment assigner efficacement vos villageois et optimiser la construction de vos censives (les extensions de potagers, de poulaillers ou d'artisans) pour générer une économie stable et une armée solide.</p>
-    
-<!-- SECTION FAQ  -->
-    <h3 style="margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 2rem;">FAQ Manor Lords - Questions Fréquentes</h3>
-    
-    <div class="faq-item">
-      <h4>Pourquoi mes villageois n'ont pas de nourriture au marché dans Manor Lords ?</h4>
-      <p>Vérifiez que vous avez des familles assignées au Grenier. Ce sont elles qui transportent la nourriture jusqu'aux étals du marché, et non les chasseurs ou cueilleurs directement.</p>
-    </div>
-
-    <div class="faq-item">
-      <h4>Comment obtenir plus de familles rapidement ?</h4>
-      <p>Pour attirer de nouveaux arrivants, votre taux d'approbation globale doit être supérieur à 50%. Assurez-vous qu'ils aient un toit, de la variété de nourriture et du bois de chauffage.</p>
-    </div>
-    <div class="grid-links">
-      
-      
-      <a href="https://www.youtube.com/@ariagamingfr" target="_blank" class="card-link">
-        <div class="card-title">▶ Chaîne YouTube AriaGamingFR</div>
-        <p>Retrouvez mes tests vidéo, analyses de gameplay et tutoriels visuels pas à pas pour ne rater aucun detail du jeu.</p>
-        <span style="color:var(--accent); font-size:0.85rem; font-weight:500; display:inline-block; margin-top:10px;">Voir mes vidéos →</span>
-      </a>
+<header class="game-banner">
+  <img src="manor-lords-hero.png" alt="Manor Lords Guide FR - village médiéval en construction" class="game-banner-img" loading="eager">
+  <div class="game-banner-overlay">
+    <div class="game-banner-inner">
+      <div class="hero-tag">Guide stratégique · City-Builder</div>
+      <h1>MANOR LORDS Guide débutant</h1>
+      <p class="banner-sub">Votre ville ne survit pas aux premières saisons ? Découvrez les stratégies indispensables pour faire bien débuter.</p>
     </div>
   </div>
-</section>
+</header>
+
+<main class="article-wrapper">
+  <article class="article-card">
+    <div class="intro-block">
+      <p><strong>Résumé :</strong> Ce guide Manor Lords explique comment bien débuter, éviter la famine, optimiser votre économie et survivre aux premières saisons dans ce city-builder médiéval exigeant.</p>
+      <p class="hero-sub">Votre village ne survit pas au premier hiver ? Découvrez les stratégies indispensables pour faire prospérer votre village.</p>
+      <img src="manor-lords-hero.png" alt="Manor Lords Guide FR - village médiéval en construction" class="guide-img" loading="lazy">
+    </div>
+
+    <div class="video-under-intro">
+      <div style="background: linear-gradient(180deg, rgba(212, 98, 18, 0.12) 0%, rgba(212, 98, 18, 0.03) 100%); border: 1.5px solid var(--accent); border-radius: 14px; padding: 1.5rem; margin-bottom: 1.5rem;">
+        <span style="display: inline-block; background: var(--accent); color: #fff; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 4px 10px; border-radius: 5px; margin-bottom: 10px; letter-spacing: 0.04em;">Nouveau guide mise à jour</span>
+        <h3 style="margin-top: 0; margin-bottom: 14px; color: var(--accent2); font-size: 1.2rem;">Guide complet pour bien débuter (Update & Refonte agricole)</h3>
+        <div class="video-frame-wrap">
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/qw-bMOWyV58" title="Manor Lords : Le guide complet pour bien débuter (Update) - AriaGamingFr" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 8px; border: 1px solid rgba(212, 98, 18, 0.45);"></iframe>
+        </div>
+      </div>
+
+      <div class="video-frame-wrap">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/7Lde4aejgqY" title="Guide Manor Lords - AriaGamingFr" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <section class="history-section">
+      <!-- BLOC CONTEXTE ET HISTOIRE  -->
+      <div style="margin-bottom: 3rem; padding: 0.5rem 0;">
+        <h2 style="font-size: 1.75rem; margin-bottom: 1.25rem;">Contexte historique de Manor Lords : Franconie et Moyen Âge</h2>
+        <p><strong>Manor Lords</strong> nous plonge à la fin du <strong>XIVe siècle en Franconie</strong>. Mais au fait, qu’est-ce que la Franconie ?</p>
+        <p>C’est une région historique bien réelle située dans le sud de l'Allemagne, qui correspond aujourd'hui à la partie nord de la Bavière. Dans le jeu, on retrouve d'ailleurs toute l'architecture typique de cette région, comme les magnifiques maisons à colombages, les châteaux et les églises médiévales.</p> 
+        
+        <p style="margin-top: 1.25rem;">Pour bien comprendre le gameplay, il faut retenir deux piliers de cette époque :</p>
+        <ul style="list-style: none; margin-bottom: 1.75rem;">
+          <li style="margin-bottom: 12px; color: var(--muted); font-size: 0.98rem; padding-left: 15px; border-left: 2px solid var(--accent);"><strong style="color: var(--text);">Le Saint-Empire romain germanique :</strong> À cette époque, la Franconie fait partie de cet immense empire où le pouvoir central est très faible. Résultat ? Les seigneurs locaux (comme vous dans le jeu) se font constamment la guerre pour gratter des territoires et s'emparer des ressources du voisin.</li>
+          <li style="margin-bottom: 12px; color: var(--muted); font-size: 0.98rem; padding-left: 15px; border-left: 2px solid var(--accent);"><strong style="color: var(--text);">Un climat impitoyable :</strong> C'est une région d'Europe centrale avec des forêts denses, des collines et surtout des saisons ultra-marquées. Attendez-vous à des étés parfaits pour l'agriculture, mais surtout à des hivers rudes et enneigés qui ne feront aucun cadeau à votre village.</li>
+        </ul>
+
+        <h3 style="margin-top: 1.75rem;">Des coulisses uniques : Le projet passionné de Slavic Magic</h3>
+        <p>Derrière le succès phénoménal de <em>Manor Lords</em>, il n'y a pas un studio aux millions de dollars, mais un exploit presque solo. Pendant des années, le jeu a été développé par une seule personne : <strong>Grzegorz Styczeń</strong>, un développeur indépendant polonais créateur du studio <strong>Slavic Magic</strong>.</p>
+        <p>Aujourd'hui, même si Slavic Magic s'est entouré de quelques renforts pour déployer les mises à jour majeures, véritables refontes (comme le système de maintenance ou les arbres de Perks), le jeu conserve cette âme de projet passionné. C'est précisément ce développement unique, très à l'écoute de la communauté, qui fait de ce city-builder une véritable pépite.</p>
+      </div>
+
+      <hr style="border: 0; border-top: 1px solid var(--border); margin-bottom: 2.5rem;">
+    </section>
+
+    <section class="guide-section">
+      <div class="seo-container">
+        <h2>Comment bien débuter sur Manor Lords </h2>
+        <p>Manor Lords est un city-builder médiéval exigeant où la logistique et le bonheur de vos villageois dictent votre réussite. Pour vous éviter la famine dès la première année, j'ai condensé les mécaniques fondamentales du jeu.</p>
+
+        <h3 style="margin-top: 2rem;">Chapitres de la vidéo</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-bottom: 2.25rem;">
+          <a href="https://www.youtube.com/watch?v=7Lde4aejgqY&t=0s" target="_blank" style="background: var(--surface-alt); border: 1px solid var(--border2); padding: 12px 16px; border-radius: 8px; transition: transform 0.2s, border-color 0.2s; display: flex; align-items: center; gap: 10px;">
+            <span style="font-family: var(--font-head); color: var(--accent); font-weight: 700; min-width: 50px;">00:00</span>
+            <span style="font-size: 0.9rem; color: var(--muted);">Choix du mode et de la carte</span>
+          </a>
+          <a href="https://www.youtube.com/watch?v=7Lde4aejgqY&t=175s" target="_blank" style="background: var(--surface-alt); border: 1px solid var(--border2); padding: 12px 16px; border-radius: 8px; transition: transform 0.2s, border-color 0.2s; display: flex; align-items: center; gap: 10px;">
+            <span style="font-family: var(--font-head); color: var(--accent); font-weight: 700; min-width: 50px;">02:55</span>
+            <span style="font-size: 0.9rem; color: var(--muted);">Ordre de construction optimal</span>
+          </a>
+          <a href="https://www.youtube.com/watch?v=7Lde4aejgqY&t=300s" target="_blank" style="background: var(--surface-alt); border: 1px solid var(--border2); padding: 12px 16px; border-radius: 8px; transition: transform 0.2s, border-color 0.2s; display: flex; align-items: center; gap: 10px;">
+            <span style="font-family: var(--font-head); color: var(--accent); font-weight: 700; min-width: 50px;">05:00</span>
+            <span style="font-size: 0.9rem; color: var(--muted);">Maintenance des bâtiments</span>
+          </a>
+          <a href="https://www.youtube.com/watch?v=7Lde4aejgqY&t=595s" target="_blank" style="background: var(--surface-alt); border: 1px solid var(--border2); padding: 12px 16px; border-radius: 8px; transition: transform 0.2s, border-color 0.2s; display: flex; align-items: center; gap: 10px;">
+            <span style="font-family: var(--font-head); color: var(--accent); font-weight: 700; min-width: 50px;">09:55</span>
+            <span style="font-size: 0.9rem; color: var(--muted);">Mise en place du marché</span>
+          </a>
+          <a href="https://www.youtube.com/watch?v=7Lde4aejgqY&t=690s" target="_blank" style="background: var(--surface-alt); border: 1px solid var(--border2); padding: 12px 16px; border-radius: 8px; transition: transform 0.2s, border-color 0.2s; display: flex; align-items: center; gap: 10px;">
+            <span style="font-family: var(--font-head); color: var(--accent); font-weight: 700; min-width: 50px;">11:30</span>
+            <span style="font-size: 0.9rem; color: var(--muted);">Perk d'origine et environnement</span>
+          </a>
+          <a href="https://www.youtube.com/watch?v=7Lde4aejgqY&t=1460s" target="_blank" style="background: var(--surface-alt); border: 1px solid var(--border2); padding: 12px 16px; border-radius: 8px; transition: transform 0.2s, border-color 0.2s; display: flex; align-items: center; gap: 10px;">
+            <span style="font-family: var(--font-head); color: var(--accent); font-weight: 700; min-width: 50px;">24:20</span>
+            <span style="font-size: 0.9rem; color: var(--muted);">Comptoir commercial et église</span>
+          </a>
+          <a href="https://www.youtube.com/watch?v=7Lde4aejgqY&t=1727s" target="_blank" style="background: var(--surface-alt); border: 1px solid var(--border2); padding: 12px 16px; border-radius: 8px; transition: transform 0.2s, border-color 0.2s; display: flex; align-items: center; gap: 10px;">
+            <span style="font-family: var(--font-head); color: var(--accent); font-weight: 700; min-width: 50px;">28:47</span>
+            <span style="font-size: 0.9rem; color: var(--muted);">Niveau village moyen</span>
+          </a>
+        </div>
+
+        <h3>1. Réussir son départ et définir ses priorités</h3>
+        <p>L'ordre de construction est crucial. Apprenez à placer stratégiquement vos premières censives, votre camp de bûcherons et votre grenier pour protéger vos ressources des intempéries. Évitez les sans-logis, car cela fait baisser la popularité du village et bloque l'immigration. De plus, la pluie peut détruire votre stock de pain s'il n'est pas protégé.</p>
+        
+        <h3>2. Maîtriser la mise à jour de maintenance et l'arbre de Perks</h3>
+        <p>Le jeu évolue régulièrement. Ce guide prend pleinement en compte les dernières mises à jour du gameplay, notamment le système de maintenance et l'attribution des points de développement (perks) essentiels pour débloquer les mécaniques de commerce ou d'agriculture avancée.</p>
+        
+        <img src="manor-lords-economie.png" alt="Gestion de l'économie et des ressources sur Manor Lords" class="guide-img" loading="lazy">
+
+        <h3>3. Stabiliser l'économie et la gestion des familles</h3>
+        <p>Comprenez comment assigner efficacement vos villageois et optimiser la construction de vos censives (les extensions de potagers, de poulaillers ou d'artisans) pour générer une économie stable et une armée solide.</p>
+        
+        <!-- SECTION FAQ  -->
+        <h3 style="margin-top: 2.5rem; border-top: 1px solid var(--border); padding-top: 2rem;">FAQ Manor Lords - Questions Fréquentes</h3>
+        
+        <div class="faq-item">
+          <h4>Pourquoi mes villageois n'ont pas de nourriture au marché dans Manor Lords ?</h4>
+          <p>Vérifiez que vous avez des familles assignées au Grenier. Ce sont elles qui transportent la nourriture jusqu'aux étals du marché, et non les chasseurs ou cueilleurs directement.</p>
+        </div>
+
+        <div class="faq-item">
+          <h4>Comment obtenir plus de familles rapidement ?</h4>
+          <p>Pour attirer de nouveaux arrivants, votre taux d'approbation globale doit être supérieur à 50%. Assurez-vous qu'ils aient un toit, de la variété de nourriture et du bois de chauffage.</p>
+        </div>
+<div class="faq-item">
+          <h4>Comment obtenir de la richesse régionale rapidement ?</h4>
+          <p>Le moyen le plus simple est de construire un comptoir commercial et de vendre des planches en début de partie. Les censives à partir du niveau 2 génèrent passivement de la richesse. Vous pouvez aussi piller des camps de bandits.</p>
+        </div>
+
+        <div class="grid-links">
+          <a href="https://www.youtube.com/@ariagamingfr" target="_blank" class="card-link">
+            <div class="card-title">▶ Chaîne YouTube AriaGamingFR</div>
+            <p>Retrouvez mes tests vidéo, analyses de gameplay et tutoriels visuels pas à pas pour ne rater aucun detail du jeu.</p>
+            <span style="color:var(--accent); font-size:0.85rem; font-weight:500; display:inline-block; margin-top:10px;">Voir mes vidéos →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </article>
+</main>
 
 <footer>
   <span>© 2026 Aria Gaming FR · Guide non-officiel Manor Lords en français</span>
 </footer>
 
-  </body>
+</body>
 </html>
