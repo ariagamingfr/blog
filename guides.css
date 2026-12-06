@@ -299,3 +299,101 @@ footer {
   .grid-links { grid-template-columns: 1fr; }
   .game-banner { min-height: 300px; }
 }
+/* === CARTES RECTANGULAIRES (PAGE HUB GUIDES) === */
+.guides-rect-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+  margin-top: 1.5rem;
+}
+
+.guide-rect-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 1.15rem 1.4rem;
+  text-decoration: none;
+  color: var(--text);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.guide-rect-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 8px 20px rgba(28, 25, 23, 0.06);
+}
+
+.guide-rect-thumb {
+  width: 160px;
+  height: 96px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  display: block;
+}
+
+.guide-rect-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.guide-rect-meta {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--tag-color);
+  background: var(--tag-bg);
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 0.35rem;
+}
+
+.guide-rect-title {
+  font-family: var(--font-head);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+  line-height: 1.3;
+}
+
+.guide-rect-desc {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.guide-rect-cta {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 680px) {
+  .guide-rect-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+  }
+
+  .guide-rect-thumb {
+    width: 100%;
+    height: 170px;
+  }
+
+  .guide-rect-cta {
+    margin-top: 0.25rem;
+  }
+}
