@@ -299,6 +299,7 @@ footer {
   .grid-links { grid-template-columns: 1fr; }
   .game-banner { min-height: 300px; }
 }
+
 /* === CARTES RECTANGULAIRES (PAGE HUB GUIDES) === */
 .guides-rect-grid {
   display: grid;
@@ -381,26 +382,27 @@ footer {
   flex-shrink: 0;
 }
 
-@media (max-width: 680px) {
-  .guide-rect-card {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 1rem;
-  }
+.banniere-medievale img {
+  width: 100%;
+  aspect-ratio: 4.5 / 1;
+  object-fit: cover;
+  object-position: center 48%;
+  display: block;
+}
+
+/* === FIL DE LECTURE DORÉ (100 % CSS) === */
 .fil-lecture {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 2px;
-  z-index: 999;
+  z-index: 101;
   pointer-events: none;
-  background: linear-gradient(90deg, #b45309, #f59e0b, #fde68a);
-  box-shadow: 0 0 6px rgba(245, 158, 11, 0.35);
+  background: linear-gradient(90deg, var(--accent2), var(--accent), #fde68a);
+  box-shadow: 0 0 6px rgba(212, 98, 18, 0.35);
   transform-origin: left center;
   transform: scaleX(0);
-
-  /* Pilotage 100 % CSS lié au défilement de la page */
   animation: avancer-fil linear both;
   animation-timeline: scroll();
 }
@@ -415,17 +417,19 @@ footer {
     display: none;
   }
 }
+
+@media (max-width: 680px) {
+  .guide-rect-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+  }
+
   .guide-rect-thumb {
     width: 100%;
     height: 170px;
   }
-.banniere-medievale img {
-    width: 100%;
-    aspect-ratio: 4.5 / 1;
-    object-fit: cover;
-    object-position: center 48%;
-    display: block;
-  }
+
   .guide-rect-cta {
     margin-top: 0.25rem;
   }
