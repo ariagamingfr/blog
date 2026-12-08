@@ -433,7 +433,7 @@ footer {
   .guide-rect-cta {
     margin-top: 0.25rem;
   }
-  }
+ }
   /* Fil doré discret tout en haut de l'écran (visible sur tous les navigateurs) */
 body::before {
   content: "";
@@ -451,5 +451,19 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   body::before {
     box-shadow: none;
+  }
+}
+p {
+  color: var(--muted);
+  margin-bottom: 1rem;
+  font-size: 0.98rem;
+  text-align: justify;
+  hyphens: auto;
+}
+
+@media (max-width: 650px) {
+  p {
+    text-align: left;
+    hyphens: none;
   }
 }
