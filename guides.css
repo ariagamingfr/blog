@@ -250,10 +250,6 @@ p {
   color: var(--muted);
   margin-bottom: 1rem;
   font-size: 0.98rem;
-  max-width: 100%;
-  text-align: justify;
-  overflow-wrap: break-word;
-  hyphens: none;
 }
 
 p strong { color: var(--text); }
@@ -302,9 +298,6 @@ footer {
   .article-card { padding: 1.5rem; }
   .grid-links { grid-template-columns: 1fr; }
   .game-banner { min-height: 300px; }
-  p {
-    text-align: left;
-  }
 }
 
 /* === CARTES RECTANGULAIRES (PAGE HUB GUIDES) === */
