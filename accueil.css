@@ -426,7 +426,13 @@ nav.main-nav {
   .dossier-card { grid-template-columns: 1fr; }
   .dossier-thumb { height: 180px; min-height: 180px; }
 }
-
+.banniere-medievale img {
+  width: 100%;
+  aspect-ratio: 4.5 / 1;
+  object-fit: cover;
+  object-position: center 48%;
+  display: block;
+}
 /* FOOTER */
 footer { border-top: 1px solid var(--line); padding: 2rem 1.5rem; text-align: center; background: #2b2b2b; color: #aaa; margin-top: 3rem; }
 .footer-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
