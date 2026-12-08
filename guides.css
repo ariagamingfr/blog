@@ -387,7 +387,34 @@ footer {
     align-items: flex-start;
     padding: 1rem;
   }
+.fil-lecture {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 999;
+  pointer-events: none;
+  background: linear-gradient(90deg, #b45309, #f59e0b, #fde68a);
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.35);
+  transform-origin: left center;
+  transform: scaleX(0);
 
+  /* Pilotage 100 % CSS lié au défilement de la page */
+  animation: avancer-fil linear both;
+  animation-timeline: scroll();
+}
+
+@keyframes avancer-fil {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fil-lecture {
+    display: none;
+  }
+}
   .guide-rect-thumb {
     width: 100%;
     height: 170px;
