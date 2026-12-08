@@ -338,7 +338,19 @@
       color: var(--muted);
       text-align: center;
     }
+/* BANNIÈRE MÉDIÉVALE — AUCUNE COUPE GARANTIE */
+    .banniere-medievale img {
+      aspect-ratio: 3.4 / 1;
+      object-fit: contain;
+      object-position: center center;
+      background-color: var(--bg);
+    }
 
+    @media (max-width: 600px) {
+      .banniere-medievale img {
+        aspect-ratio: 1.7 / 1;
+      }
+    }
     /* VIDEO UNDER INTRO */
     .personal-video-section {
       max-width: 680px;
@@ -537,10 +549,10 @@ A morgen is an old unit of agricultural land area used in German-speaking region
         <p>In the game, grains like wheat and rye are ideal for autumn sowing. The idea is to plow and sow between September and November, right after the previous harvest. Young shoots then overwinter in the ground before resuming growth when spring returns, ready to be harvested in early autumn.</p>
         <p>By contrast, crops like barley, oats, and flax follow a spring cycle. Plowing and sowing happen from March through May. On June 1, any sowing still underway stops. Yield then depends on the remaining growing time before the autumn harvest.</p>
         <p><strong>Historical note</strong>: This distinction between "winter" and "spring" crops (also called <em>marsages</em> in French when sown around March) was foundational to medieval agriculture. Splitting sowing between autumn and spring spread out peasant and ox labor over the year while safeguarding harvests: if a harsh winter ruined autumn crops, spring crops could help prevent famine.</p>
-        <figure class="article-figure">
-          <img src="../cappenberg-ackerbau.jpg" alt="13th-century medieval sculpture depicting agricultural work and plowing (Das Erbe von Cappenberg exhibition)" loading="lazy">
-          <figcaption>13th-century medieval sculpture of farming and plowing (Wikimedia Commons, CC0 1.0).</figcaption>
-        </figure>
+        <figure class="article-figure banniere-medievale">
+  <img src="cappenberg-ackerbau.jpg" alt="L'héritage de Cappenberg - Scènes d'agriculture" loading="lazy">
+  <figcaption>L'héritage de Cappenberg - Scènes d'agriculture (Wikimedia Commons, CC0 1.0 Universal Public Domain Dedication).</figcaption>
+</figure>
 
         <h2>Oxen, Plowing, and Village Layout</h2>
         <p>To work larger areas efficiently, having an ox and plow makes a real difference over manual labor alone. A cleanly laid-out, rectangular field seems to help the AI work smoothly (keep in mind the game is in early access, so treat that as a rule of thumb). Oxen help with plowing and hauling toward storage. Alongside large fields, do not overlook burgage plot backyards (vegetable gardens, orchards). They add food variety that supports burgage plot upgrades.</p>
