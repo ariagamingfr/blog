@@ -250,8 +250,10 @@ p {
   color: var(--muted);
   margin-bottom: 1rem;
   font-size: 0.98rem;
+  max-width: 100%;
   text-align: justify;
-  hyphens: auto;
+  overflow-wrap: break-word;
+  hyphens: none;
 }
 
 p strong { color: var(--text); }
@@ -302,7 +304,6 @@ footer {
   .game-banner { min-height: 300px; }
   p {
     text-align: left;
-    hyphens: none;
   }
 }
 
