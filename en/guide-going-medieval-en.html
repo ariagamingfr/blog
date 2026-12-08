@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Going Medieval: Beginner's Guide (version 1.0)</title>
+  <meta name="description" content="Going Medieval 1.0 beginner's guide: resources, shelter, food, colonists, research and defense, based on a real commented playthrough by AriaGamingFR." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ariagaming.fr/en/guide-going-medieval-en.html" />
+  <link rel="alternate" hreflang="fr" href="https://ariagaming.fr/guide-going-medieval.html" />
+  <link rel="alternate" hreflang="en" href="https://ariagaming.fr/en/guide-going-medieval-en.html" />
+
+  <meta property="og:title" content="Going Medieval: Beginner's Guide (version 1.0)" />
+  <meta property="og:description" content="Resources, shelter, food, research and defense: how to start your colony in Going Medieval 1.0." />
+  <meta property="og:url" content="https://ariagaming.fr/en/guide-going-medieval-en.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://img.youtube.com/vi/EgsuNLhmRHM/maxresdefault.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f4f2ee;
+      --surface: #ffffff;
+      --surface-alt: #faf9f7;
+      --border: #e5e1d8;
+      --border2: #d6d0c4;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #d46212;
+      --accent2: #b54f09;
+      --tag-bg: rgba(212, 98, 18, 0.1);
+      --tag-color: #b54f09;
+      --font-head: 'Lora', Georgia, serif;
+      --font-body: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    [id] { scroll-margin-top: 78px; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .nav-back {
+      font-size: 0.875rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav-back:hover { color: var(--accent); }
+
+    /* Game banner */
+    .game-banner {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      background: #1c1917;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .game-banner-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.42;
+    }
+
+    .game-banner-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      background: linear-gradient(180deg, rgba(28, 25, 23, 0.15) 0%, rgba(28, 25, 23, 0.88) 100%);
+      padding: 3.5rem 2rem 2.25rem;
+    }
+
+    .game-banner-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      color: #ffffff;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(212, 98, 18, 0.22);
+      border: 1px solid rgba(255, 169, 102, 0.45);
+      color: #ffbe85;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-bottom: 1.1rem;
+    }
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ff9442;
+    }
+
+    h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2.1rem, 5vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.85rem;
+      color: #ffffff;
+    }
+
+    .banner-sub {
+      font-size: 1.05rem;
+      color: #e7e5e4;
+      max-width: 680px;
+    }
+
+    .banner-updated {
+      font-size: 0.85rem;
+      color: #d6d3d1;
+      margin-top: 1rem;
+    }
+    .banner-updated time { font-weight: 500; color: #ffffff; }
+
+    /* Main article card */
+    .article-wrapper {
+      max-width: 900px;
+      margin: -1.75rem auto 3.5rem;
+      padding: 0 1.25rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 10px 30px rgba(28, 25, 23, 0.06);
+    }
+
+    .intro-block {
+      margin-bottom: 2rem;
+    }
+
+    .video-under-intro {
+      margin: 2rem 0 2.5rem;
+      padding: 1.5rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .video-frame-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 1rem 0;
+    }
+
+    .video-frame-wrap iframe {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+
+    /* Compact quick-answers block */
+    .compact-faq {
+      background: var(--surface-alt);
+      border: 1px solid var(--border2);
+      border-radius: 12px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .compact-faq h2 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.35rem;
+      color: var(--accent2);
+    }
+
+    .faq-jump {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-jump a {
+      color: var(--accent2);
+      font-weight: 500;
+    }
+
+    .faq-jump a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .compact-faq .quick-answer {
+      border-left: 3px solid var(--accent);
+      background: var(--surface);
+      padding: 0.8rem 1rem;
+      margin-bottom: 0.75rem;
+      border-radius: 0 8px 8px 0;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .compact-faq .quick-answer:last-child {
+      margin-bottom: 0;
+    }
+
+    .compact-faq h3 {
+      margin: 0 0 0.3rem 0;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    .compact-faq p {
+      margin: 0 0 0.45rem 0;
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .compact-faq p:last-child {
+      margin-bottom: 0;
+    }
+
+    .compact-faq p a {
+      color: var(--accent2);
+      font-weight: 500;
+      text-decoration: underline;
+    }
+
+    /* Historical context box */
+    .history-section {
+      margin-bottom: 2.5rem;
+    }
+
+    .history-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border2);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .history-box h2 {
+      font-size: 1.65rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .history-box h3 {
+      margin-top: 1.5rem;
+    }
+
+    .history-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .guide-img {
+      width: 100%;
+      height: auto;
+      max-height: 400px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border2);
+      margin: 1.5rem 0;
+      display: block;
+    }
+
+    section {
+      margin: 0;
+      padding: 0;
+    }
+
+    .seo-container {
+      background: transparent;
+      border: 0;
+      padding: 0;
+    }
+
+    h2 {
+      font-family: var(--font-head);
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    h3 {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-top: 1.8rem;
+      margin-bottom: 0.6rem;
+      color: var(--accent2);
+    }
+
+    h4 {
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: 0.98rem;
+    }
+
+    p strong { color: var(--text); }
+
+    /* Guide table of contents */
+    .toc {
+      background: var(--surface-alt);
+      border: 1px solid var(--border2);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0 0.5rem;
+      font-size: 0.9rem;
+      line-height: 1.9;
+      color: var(--muted);
+    }
+
+    .toc a {
+      color: var(--accent2);
+      font-weight: 500;
+    }
+
+    .toc a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Tip / warning / info callouts */
+    .tip, .warning, .info {
+      padding: 0.9rem 1.1rem;
+      margin: 1.25rem 0;
+      border-radius: 0 10px 10px 0;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .tip strong, .warning strong, .info strong { color: var(--text); }
+    .tip     { border-left: 4px solid var(--accent); background: #fdf3ea; }
+    .warning { border-left: 4px solid #c0392b;       background: #fbeeed; }
+    .info    { border-left: 4px solid #2f7fc1;       background: #edf4fb; }
+
+    ul.check-list {
+      list-style: none;
+      margin: 0 0 1rem;
+    }
+    ul.check-list li {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 0.4rem;
+      padding-left: 1.6rem;
+      position: relative;
+    }
+    ul.check-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    ol.research-order {
+      margin: 0.5rem 0 0 1.25rem;
+      color: var(--muted);
+    }
+    ol.research-order li { margin-bottom: 0.3rem; }
+
+    .grid-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 2.5rem;
+    }
+
+    .card-link {
+      background: var(--surface-alt);
+      border: 1px solid var(--border2);
+      padding: 1.5rem;
+      border-radius: 12px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card-link:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .card-title {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .faq-block .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 0.2rem 0 0.4rem;
+    }
+    .faq-block .faq-item:last-child { border-bottom: 0; }
+    .faq-block h3 {
+      margin-top: 1.1rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+    }
+
+    @media (max-width: 650px) {
+      .article-card { padding: 1.5rem; }
+      .history-box { padding: 1.25rem; }
+      .grid-links { grid-template-columns: 1fr; }
+      .game-banner { min-height: 300px; }
+      .site-nav { padding: 0 1rem; }
+    }
+  </style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Going Medieval: Beginner's Guide (version 1.0)",
+  "description": "Going Medieval 1.0 beginner's guide: resources, shelter, food, colonists, research and defense, based on a real commented playthrough.",
+  "image": "https://img.youtube.com/vi/EgsuNLhmRHM/maxresdefault.jpg",
+  "url": "https://ariagaming.fr/en/guide-going-medieval-en.html",
+  "dateModified": "2026-12-08",
+  "author": {
+    "@type": "Person",
+    "name": "AriaGaming",
+    "url": "https://www.youtube.com/@ariagamingfr"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ariagaming.fr",
+    "url": "https://ariagaming.fr/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ariagaming.fr/logo.png"
+    }
+  },
+  "genre": "Video Game Guide",
+  "inLanguage": "en"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Going Medieval 1.0 Beginner's Guide: How to Start Your Colony",
+  "description": "Complete guide to starting Going Medieval version 1.0: early priorities, resource management, shelter, food, colonists and defense, by AriaGamingFR. Video in French with English subtitles.",
+  "thumbnailUrl": "https://img.youtube.com/vi/EgsuNLhmRHM/maxresdefault.jpg",
+  "uploadDate": "2026-06-11",
+  "contentUrl": "https://www.youtube.com/watch?v=EgsuNLhmRHM",
+  "embedUrl": "https://www.youtube.com/embed/EgsuNLhmRHM",
+  "inLanguage": "fr",
+  "author": {
+    "@type": "Person",
+    "name": "AriaGaming",
+    "url": "https://www.youtube.com/@ariagamingfr"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the very first thing to do at the start of a Going Medieval game?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the Allow tool to activate the resource piles on the map, otherwise your colonists ignore them. Then build a wooden floor and place a stockpile on it, so food and chronicles are off the ground, where they decay quickly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which shelter and bedding should I choose for my colonists?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Build wooden walls, a door and windows, with a thatch roof to start. Prefer wicker beds over hay, which lowers the room's beauty. With at least two beds and no workstation, the room becomes a dormitory and gives a mood bonus."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which trees should I chop down first?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with dead or rotten trees (Rotten filter), then move on to mature trees: they give 50 wood versus 15 for a growing tree. Replant as you go with the seeds you collect."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I feed my colonists early in the game?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Give each colonist a satchel with a packed meal, build a campfire with wicker chairs, and gather mushrooms, plums, blackberries, gooseberries and animal carcasses before they rot."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "In what order should I research?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wooden beams first, then crop fields (essential before winter), food preservation (smokehouse and shelves) and finally furniture. Give the research table to the colonist with the best Intelligence."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I prepare for the first winter in Going Medieval?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Build a clay smokehouse for meat, stock hay for your goats (grass disappears under the snow) and plant fields on sunny tiles (cabbages, carrots, beetroot). The first winter and the first raids wipe out poorly prepared colonies."
+      }
+    }
+  ]
+}
+</script>
+
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="https://ariagaming.fr/" class="nav-logo">ARIAGAMING<span>.FR</span></a>
+  <div class="nav-actions">
+    <a href="https://ariagaming.fr/guide-going-medieval.html" class="lang-switch" hreflang="fr" title="Passer au guide en français">FR</a>
+    <a href="https://ariagaming.fr/" class="nav-back">← Back to site</a>
+  </div>
+</nav>
+
+<header class="game-banner">
+  <img src="https://img.youtube.com/vi/EgsuNLhmRHM/maxresdefault.jpg" alt="Going Medieval Guide: medieval colony under construction" class="game-banner-img" loading="eager">
+  <div class="game-banner-overlay">
+    <div class="game-banner-inner">
+      <div class="hero-tag">Strategy Guide · Survival &amp; Colony</div>
+      <h1>Going Medieval: Beginner's Guide</h1>
+      <p class="banner-sub">The essentials to secure your resources, feed your colonists and survive your first winter.</p>
+      <p class="banner-updated">Updated <time datetime="2026-12-08">December 8, 2026</time> – version 1.0</p>
+    </div>
+  </div>
+</header>
+
+<main class="article-wrapper">
+  <article class="article-card">
+    <div class="intro-block">
+      <p><strong>Summary:</strong> This guide on <strong>ariagaming.fr</strong> covers the key basics for starting <em>Going Medieval</em> 1.0: resources, shelter, food, colonists, research and defense. Use the quick answers below or watch the video for the step-by-step walkthrough.</p>
+      <p>It is based on a real commented playthrough: Alfred, Marie and Rosia found their colony on the first day of spring 1353, on a hillside map crossed by a river. You follow every early decision, from the stockpile to the smokehouse, including the goat pen and the first research.</p>
+    </div>
+
+    <div class="video-under-intro">
+      <div style="background: linear-gradient(180deg, rgba(212, 98, 18, 0.12) 0%, rgba(212, 98, 18, 0.03) 100%); border: 1.5px solid var(--accent); border-radius: 14px; padding: 1.5rem;">
+        <span style="display: inline-block; background: var(--accent); color: #fff; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 4px 10px; border-radius: 5px; margin-bottom: 10px; letter-spacing: 0.04em;">Video guide · Version 1.0</span>
+        <h3 style="margin-top: 0; margin-bottom: 14px; color: var(--accent2); font-size: 1.2rem;">Complete guide to starting your colony</h3>
+        <div class="video-frame-wrap">
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/EgsuNLhmRHM" title="Going Medieval 1.0: Beginner's Guide - ariagaming.fr" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 8px; border: 1px solid rgba(212, 98, 18, 0.45);"></iframe>
+        </div>
+        <p style="margin: 0.5rem 0 0; font-size: 0.88rem; text-align: center;">The video is in French with English subtitles.</p>
+      </div>
+    </div>
+
+    <section class="compact-faq" aria-label="Going Medieval quick answers">
+      <h2>⚡ Quick answers · Version 1.0</h2>
+
+      <div class="faq-jump" aria-label="Quick access">
+        <a href="#q-depart">1. First action</a> ·
+        <a href="#q-abri">2. Shelter &amp; bedding</a> ·
+        <a href="#q-bois">3. Chopping trees</a> ·
+        <a href="#q-nourriture">4. Feeding colonists</a> ·
+        <a href="#q-recherche">5. Research order</a> ·
+        <a href="#q-hiver">6. First winter</a>
+      </div>
+
+      <div id="q-depart" class="quick-answer">
+        <h3>What is the very first thing to do at the start of a game?</h3>
+        <p>Use the <strong>Allow tool</strong> to activate the resource piles on the map, otherwise your colonists ignore them. Then build a <strong>wooden floor</strong> and place a <strong>stockpile</strong> on it, so food and chronicles are off the ground, where they decay quickly.</p>
+      </div>
+
+      <div id="q-abri" class="quick-answer">
+        <h3>Which shelter and bedding should I choose?</h3>
+        <p><strong>Wooden walls</strong>, a door and windows, with a <strong>thatch roof</strong> to start. Prefer <strong>wicker beds</strong> over hay, which lowers the room's beauty. With at least <strong>two beds</strong> and no workstation, the room becomes a <strong>dormitory</strong> and gives a mood bonus.</p>
+      </div>
+
+      <div id="q-bois" class="quick-answer">
+        <h3>Which trees should I chop down first?</h3>
+        <p>Start with <strong>dead or rotten trees</strong> (“Rotten” filter), then move on to <strong>mature trees</strong>: <strong>50 wood</strong> versus 15 for a growing tree. Replant as you go with the seeds you collect.</p>
+      </div>
+
+      <div id="q-nourriture" class="quick-answer">
+        <h3>How do I feed my colonists early on?</h3>
+        <p>Give each one a <strong>satchel with a packed meal</strong>, build a <strong>campfire</strong> with <strong>wicker chairs</strong>, and gather mushrooms, plums, blackberries, gooseberries and <strong>animal carcasses</strong> before they rot.</p>
+      </div>
+
+      <div id="q-recherche" class="quick-answer">
+        <h3>In what order should I research?</h3>
+        <p><strong>Wooden beams</strong> first, then <strong>crop fields</strong> (essential before winter), <strong>food preservation</strong> (smokehouse and shelves) and finally <strong>furniture</strong>. Give the research table to the colonist with the best Intelligence.</p>
+      </div>
+
+      <div id="q-hiver" class="quick-answer">
+        <h3>How do I prepare for the first winter?</h3>
+        <p>Build a <strong>clay smokehouse</strong> for meat, stock <strong>hay</strong> for your goats (grass disappears under the snow) and plant <strong>fields on sunny tiles</strong> (cabbages, carrots, beetroot). The first winter and the first raids wipe out poorly prepared colonies.</p>
+      </div>
+    </section>
+
+    <section class="history-section">
+      <div class="history-box">
+        <h2>Historical context of Going Medieval: England and the Black Death</h2>
+        <p><strong>Going Medieval</strong> is set in <strong>1353</strong>, in an England devastated by the <strong>Black Death</strong>. But what was happening at that time?</p>
+        <p>The plague reached England in 1348 and killed a considerable share of the population, between a third and a half according to historians' estimates. In the game, survivors decide to flee the cities and found a colony in the countryside: you take charge of their survival, from shelter to raids, season after season.</p>
+
+        <p style="margin-top: 1.25rem;">To understand the gameplay, keep two pillars in mind:</p>
+        <ul style="list-style: none; margin-bottom: 1.75rem;">
+          <li style="margin-bottom: 12px; color: var(--muted); font-size: 0.98rem; padding-left: 15px; border-left: 2px solid var(--accent);"><strong style="color: var(--text);">Day-to-day survival:</strong> each colonist has their own needs (food, sleep, entertainment, beauty, comfort) and mood. A single neglected need is enough to drag down the whole colony's productivity.</li>
+          <li style="margin-bottom: 12px; color: var(--muted); font-size: 0.98rem; padding-left: 15px; border-left: 2px solid var(--accent);"><strong style="color: var(--text);">Seasons and weather rule everything:</strong> temperatures vary from tile to tile (sun or shade of the trees), heat, rain and snow speed up food decay, and winter wipes out poorly prepared colonies.</li>
+        </ul>
+
+        <h3>The “medieval RimWorld” in 3D</h3>
+        <p>Needs management, raids and the skill system are directly inspired by <em>RimWorld</em>. However, <em>Going Medieval</em> is in <strong>3D (voxel style)</strong>.</p>
+        <p>The game is developed by the independent studio <strong>Foxy Voxel</strong>. According to the roadmap shared by the developers, horses are planned for 2027 in a free update.</p>
+      </div>
+
+      <hr style="border: 0; border-top: 1px solid var(--border); margin-bottom: 2.5rem;">
+    </section>
+
+    <section class="guide-section">
+      <div class="seo-container">
+        <h2>How does a playthrough go?</h2>
+        <p>In <em>Going Medieval</em>, everything comes down to the order of your priorities: protect your resources, house and feed your colonists, then start research. Here are the ten steps of the commented playthrough.</p>
+
+        <div class="toc" aria-label="Guide table of contents">
+          <a href="#presentation">The game &amp; the map</a> ·
+          <a href="#ressources">1. Resources</a> ·
+          <a href="#equipement">2. Equipping colonists</a> ·
+          <a href="#abri">3. Shelter &amp; bedding</a> ·
+          <a href="#bois">4. Chopping trees</a> ·
+          <a href="#travaux">5. Work priorities</a> ·
+          <a href="#nourriture">6. Food &amp; cooking</a> ·
+          <a href="#recherche">7. Research</a> ·
+          <a href="#conservation">8. Preservation</a> ·
+          <a href="#animaux">9. Animals &amp; fields</a> ·
+          <a href="#confort">10. Comfort &amp; leisure</a> ·
+          <a href="#faq">FAQ</a>
+        </div>
+
+        <h3 id="presentation">The game &amp; the map</h3>
+        <p>The <strong>hillside</strong> map offers rugged terrain with a river (pike, trout and eel fishing), a waterfall, and natural deposits: <strong>iron, limestone, coal and salt</strong>. These are essential resources for the mid-game.</p>
+        <div class="info">
+          🌡️ <strong>Temperatures vary from tile to tile.</strong> A tile exposed to the sun is warmer than one in the shade of the trees. This affects food decay and colonist comfort, so factor it in as soon as you place your buildings.
+        </div>
+
+        <h3 id="ressources">1. Secure your resources</h3>
+        <p>The very first thing to do at the start of a game is to use the <strong>Allow tool</strong> to activate the resource piles on the map. Without it, your colonists ignore them completely.</p>
+        <p>This tool also lets you <strong>see all available resources</strong> on the map: they show up in yellow. It's handy for spotting clay piles, animal carcasses or resources hidden under trees.</p>
+        <p>Then immediately build a <strong>wooden floor</strong> (Base tab → Wooden) and place a <strong>stockpile</strong> on it. The goal is to get sensitive resources off the ground as fast as possible.</p>
+        <div class="warning">
+          ⚠️ <strong>Why it's urgent:</strong> food left directly on the ground decays quickly, especially in high heat. Rain, snow, storms, hailstorms and floods speed up decay even more. Building materials, on the other hand, decay very slowly: no need to panic about those.
+        </div>
+        <div class="tip">
+          💡 <strong>Chronicles (piles of books)</strong> are science points. They don't mind heat but decay fast if left on the ground. Put them on a floor first.
+        </div>
+        <p>In the stockpile settings, you can <strong>exclude certain categories</strong>: there's no need to put raw building materials or seeds on a floor. Focus the stockpile on food, chronicles and valuable resources.</p>
+
+        <h3 id="equipement">2. Equip your colonists</h3>
+        <p>Before you start building, equip your colonists. Go to <strong>Management → Weapons</strong> and assign equipment according to each profile.</p>
+        <p>A colonist with good <strong>Shooting</strong> points gets a ranged weapon (bow). The others get a melee weapon. You can also force a colonist's equipment manually by right-clicking the item you want.</p>
+        <div class="tip">
+          💡 Your front-line melee colonist should also wear a <strong>shield and a padded jacket</strong> to absorb more damage.
+        </div>
+
+        <h3 id="abri">3. Build the shelter</h3>
+        <p>Your colonists need a <strong>roof and a bed</strong> quickly. Sleeping outdoors causes mood penalties that add up fast.</p>
+        <p>Build <strong>wooden walls</strong>, a door and windows. For bedding, prefer <strong>wicker beds</strong> (twigs) over hay bedding: hay lowers the room's beauty value, which affects your colonists' mood.</p>
+        <p>For the roof, you can choose between thatch (two bundles of hay), wicker or wood. A <strong>thatch roof</strong> is a good starting option. If you plan to build a second floor later, use a <strong>plank floor</strong> as the ceiling instead: that leaves you the option of expanding upward.</p>
+        <div class="info">
+          🌿 <strong>New in version 1.0:</strong> ivy can climb up walls if you build your structure next to an ivy bush. It's purely cosmetic, but it gives a very pleasant organic look.
+        </div>
+        <p>Once the room is closed, display the <strong>detected rooms</strong> (hide the roof to see inside). If the room contains at least two beds and no workstation, it is recognized as a <strong>dormitory</strong>, which adds a positive mood modifier for the colonists sleeping there.</p>
+        <div class="tip">
+          💡 It's dark inside: place <strong>torches</strong> on the walls to improve lighting. It's a small detail that contributes to mood and to the room's beauty.
+        </div>
+
+        <h3 id="bois">4. Chop down trees</h3>
+        <p>To build, you need wood. Use the <strong>chop tool</strong> and start with <strong>dead or rotten trees</strong>: they show up in yellow and you can select them all at once with the “Rotten” filter. No guilt about cutting those.</p>
+        <p>When you move on to healthy trees, <strong>favor mature trees</strong>: a mature tree gives 50 wood versus only 15 for a growing tree. Each felled tree also gives twigs and a replantable seed.</p>
+        <div class="tip">
+          💡 Don't clear-cut everything at once. Replant trees as you go to keep a sustainable wood supply. Planting trees around a warehouse also creates shade, which naturally lowers the indoor temperature in summer.
+        </div>
+
+        <h3 id="travaux">5. Set work priorities</h3>
+        <p>In the <strong>Work</strong> tab, you set each colonist's task priorities, just like in RimWorld. The game automatically detects main skills and gives them a high priority, but you can adjust everything.</p>
+        <p>Early in the game, an efficient split looks like this: one colonist specialized in <strong>construction and hauling</strong>, one dedicated to <strong>farming and cooking</strong>, and a third, more versatile one to fill the gaps.</p>
+        <div class="info">
+          ⭐ <strong>Yellow stars</strong> show that a colonist is passionate about a task. They gain four times more experience in that skill and receive positive mood modifiers while doing it. Conversely, red stars flag tasks the colonist hates: set them to zero to avoid mood penalties.
+        </div>
+        <p>Also set up each colonist's <strong>schedule</strong>: hours for sleep, work, free time and leisure. Avoid putting everyone on leisure at the same time: stagger the slots to keep activity going continuously.</p>
+        <div class="tip">
+          💡 At the start of the game, all colonists get an “initial optimism” mood bonus of +25 for about 6 days. Take advantage of it to work hard without worrying too much about entertainment: it's a precious window.
+        </div>
+
+        <h3 id="nourriture">6. Food &amp; cooking</h3>
+        <p>Colonists need to eat regularly. To avoid constant trips back to the stockpile, give each one a <strong>satchel with a packed meal</strong>: they manage their own food during long work sessions.</p>
+        <p>Build a <strong>campfire</strong> and <strong>wicker chairs</strong> nearby. Colonists don't like eating standing up: a mood penalty applies if they have no seat.</p>
+        <p>To produce a <strong>simple meal</strong> at the campfire, you need 24 cooking ingredients and a fuel. In the campfire settings, you can:</p>
+        <ul class="check-list">
+          <li>Choose which ingredients are allowed (exclude raw human meat, for example)</li>
+          <li>Choose which fuels are used (exclude wood to save it for construction)</li>
+          <li>Restrict access to the fire to colonists with a minimum cooking level (level 5 recommended)</li>
+          <li>Protect very fresh food by excluding anything with freshness above 98%</li>
+        </ul>
+        <div class="tip">
+          💡 <strong>Food sources early in the game:</strong> mushrooms, plums (wild plum trees), blackberries (mature brambles), gooseberries, and animal carcasses. Pick up carcasses quickly: they are an excellent source of meat but rot fast if left on the ground.
+        </div>
+        <div class="warning">
+          ⚠️ <strong>In the rain</strong>, the campfire is less effective. Consider covering it with a floor or placing it under a terrace to keep it working in bad weather.
+        </div>
+
+        <h3 id="recherche">7. Research</h3>
+        <p>Build an enclosed <strong>research room</strong> (with a roof) and place a <strong>research table</strong> in it. This is the building that unlocks the game's tech tree.</p>
+        <p>Assign research to the colonist with the <strong>best Intelligence score</strong>. The other colonists (builder, farmer) can be excluded from this task so they stay focused on their priorities.</p>
+        <p><strong>Chronicles</strong> (books picked up from the ground) act as science points. They are produced at the research table and let you unlock technologies.</p>
+        <div class="tip">
+          💡 <strong>Recommended research order to start:</strong>
+          <ol class="research-order">
+            <li><strong>Wooden beams</strong>: allow larger roofs and prepare for future floors</li>
+            <li><strong>Crop fields</strong>: essential before winter to secure your food</li>
+            <li><strong>Food preservation</strong>: unlocks the smokehouse and food shelves</li>
+            <li><strong>Furniture</strong>: beds, chairs and bookcases to improve colonist comfort</li>
+          </ol>
+        </div>
+
+        <h3 id="conservation">8. Preserve your food</h3>
+        <p>Once the <strong>Food preservation</strong> research is unlocked, build a <strong>clay smokehouse</strong>. Smoked meat keeps much longer than raw meat: it is essential to get through winter without losses.</p>
+        <p>Add <strong>food shelves</strong> in or near the smokehouse to store the smoked meat properly. Colonists fill them automatically once production is running.</p>
+        <p>For fresh meat, create a <strong>small dedicated stockpile</strong> next to the butchering area (carcasses + raw meat). This avoids pointless trips between the hunting area and the main storage.</p>
+        <div class="tip">
+          💡 Set the smokehouse to <strong>continuous mode</strong>: as soon as meat is available, it smokes automatically. You don't need to keep watching it.
+        </div>
+
+        <h3 id="animaux">9. Animals &amp; fields</h3>
+        <p>To domesticate animals (goats, for example), build a <strong>closed pen with a door</strong>. Inside, place a <strong>trough</strong> for animal feed and a <strong>marker</strong> to select which species you want in there.</p>
+        <p>Your colonist with <strong>Taming</strong> points will automatically go and fetch animals with a halter. Goats need hay: build up a sufficient stock before winter because grass disappears under the snow.</p>
+        <div class="tip">
+          💡 Create a small hay stockpile with a <strong>very high priority</strong> and exclude hay from the covered main stockpile. This stops your colonists from fetching hay too far away and simplifies pen management.
+        </div>
+        <p>For <strong>fields</strong>, choose well-sunlit tiles to maximize yields. A varied mix of crops is recommended: cabbages, carrots, beetroot for food, flax for cloth later. You can also plant gooseberry or mulberry bushes for a passive food source.</p>
+        <div class="info">
+          🛒 <strong>The passing merchant</strong> sometimes arrives early in the game. Wake up your colonist with the best <strong>Speech</strong> points to negotiate. You can buy missing seeds (beetroot, carrots, cabbage, flax) and sell your surplus (compotes, chronicles). Balance the trade with gold coins if needed.
+        </div>
+
+        <h3 id="confort">10. Comfort &amp; leisure</h3>
+        <p>Colonist mood is a detailed system in Going Medieval. Each colonist has gauges to watch: <strong>food, sleep, religious activity, entertainment, beauty and comfort</strong>. If any of them drops too low, penalties pile up and productivity falls.</p>
+        <p>For leisure, start with <strong>ring toss</strong> (50 wood): it's the most accessible entertainment early in the game. It lets your colonists unwind during their free hours.</p>
+        <p>A <strong>library</strong> (unlocked with the Furniture research) improves the beauty of rooms. A <strong>comfortable bed</strong> replaces the wicker bed and improves sleep quality. Gradually upgrade the bedrooms as your resources allow.</p>
+        <div class="tip">
+          💡 Regularly check each colonist's <strong>character sheet</strong> (Mood tab) to see which needs are suffering. Each colonist also has a physical profile with a real impact: a tall colonist moves faster, a mature colonist negotiates better with merchants.
+        </div>
+        <div class="info">
+          🏗️ <strong>Logical next step:</strong> once the colony is stable (food, shelter, defense, active research), think about building a <strong>second floor</strong> on your existing buildings for more comfortable rooms, and start working on <strong>perimeter defense</strong> before the raids intensify.
+        </div>
+
+        <h3 id="faq">Frequently asked questions</h3>
+        <div class="faq-block">
+          <div class="faq-item">
+            <h4>What game is Going Medieval similar to?</h4>
+            <p>It's the medieval RimWorld in 3D. Individual colonist needs management, raids and the skill system are directly inspired by RimWorld. Building upward across several floors is a mechanic unique to Going Medieval.</p>
+          </div>
+          <div class="faq-item">
+            <h4>Is Going Medieval available in French?</h4>
+            <p>Yes, the interface and menus are translated into French. Voices are in English.</p>
+          </div>
+          <div class="faq-item">
+            <h4>Is Going Medieval hard for a beginner?</h4>
+            <p>Normal mode is accessible but demanding when it comes to priorities. The first winter and the first raids wipe out poorly prepared colonies. Follow the order of the steps in this guide and you should get through the first 3 seasons without trouble.</p>
+          </div>
+          <div class="faq-item">
+            <h4>What is the difference between Going Medieval and Manor Lords?</h4>
+            <p>Manor Lords focuses on economic management and medieval urban planning. Going Medieval is more about survival, individual colonist needs and defense, in the vein of RimWorld. Both are excellent and complementary if you like the medieval setting. <a href="https://ariagaming.fr/en/guide-manor-lords-en.html" style="color: var(--accent2); font-weight: 500; text-decoration: underline;">See the Manor Lords guide</a>.</p>
+          </div>
+          <div class="faq-item">
+            <h4>How long does a full playthrough take?</h4>
+            <p>A well-established colony easily represents 30 to 60 hours. The game is a sandbox with no imposed ending.</p>
+          </div>
+          <div class="faq-item">
+            <h4>Does Going Medieval have a multiplayer mode?</h4>
+            <p>No, the game is single-player only.</p>
+          </div>
+          <div class="faq-item">
+            <h4>When will horses arrive in Going Medieval?</h4>
+            <p>Their arrival is currently planned for 2027 in a free update, according to the roadmap shared by the developers (Foxy Voxel).</p>
+          </div>
+        </div>
+
+        <div class="grid-links">
+          <a href="https://www.youtube.com/@ariagamingfr" target="_blank" rel="noopener noreferrer" class="card-link">
+            <div class="card-title">▶ ariagaming.fr YouTube channel</div>
+            <p>Find my video reviews, gameplay analyses and step-by-step visual tutorials on <strong>ariagaming.fr</strong> so you don't miss a single detail of the game. Videos are in French with English subtitles.</p>
+            <span style="color:var(--accent); font-size:0.85rem; font-weight:500; display:inline-block; margin-top:10px;">Watch my videos →</span>
+          </a>
+          <a href="https://store.steampowered.com/app/1029780/Going_Medieval/" target="_blank" rel="noopener noreferrer" class="card-link">
+            <div class="card-title">🎮 Going Medieval on Steam</div>
+            <p>Version 1.0 released in March 2026. Check out the official game page, reviews and system requirements.</p>
+            <span style="color:var(--accent); font-size:0.85rem; font-weight:500; display:inline-block; margin-top:10px;">View on Steam →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <span>© 2026 ariagaming.fr · Unofficial Going Medieval guide</span>
+</footer>
+
+</body>
+</html>
