@@ -338,17 +338,17 @@
       color: var(--muted);
       text-align: center;
     }
-/* BANNIÈRE MÉDIÉVALE — AUCUNE COUPE GARANTIE */
+/* BANNIÈRE MÉDIÉVALE ALLONGÉE — PLUS DE HAUTEUR PAR SÉCURITÉ */
     .banniere-medievale img {
       aspect-ratio: 3.4 / 1;
-      object-fit: contain;
-      object-position: center center;
-      background-color: var(--bg);
+      object-fit: cover;
+      object-position: center 35%;
     }
 
     @media (max-width: 600px) {
       .banniere-medievale img {
         aspect-ratio: 1.7 / 1;
+        object-position: center 35%;
       }
     }
     /* VIDEO UNDER INTRO */
