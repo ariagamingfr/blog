@@ -117,7 +117,21 @@ nav {
   margin: 0 auto;
   color: #ffffff;
 }
+/* Bloc "Point historique" */
+.guide-histoire {
+  margin: 1.4rem 0;
+  padding: 1rem 1.25rem;
+  background-color: #f6f2e7;
+  border: 1px solid #dfd7c5;
+  border-left: 4px solid #7c684f;
+  border-radius: 4px;
+}
 
+.guide-histoire strong:first-of-type {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  color: #564634;
+}
 .hero-tag {
   display: inline-flex;
   align-items: center;
